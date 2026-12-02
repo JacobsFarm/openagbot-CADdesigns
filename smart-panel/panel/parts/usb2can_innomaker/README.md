@@ -14,6 +14,8 @@ The inside of the case is taken 1-to-1 from the original STLs, so the USB2CAN fi
 | `innomaker-USB2CAN-Bottom.step` / `-Top.step` | the same original case as STEP (not committed) |
 | `usb2can_innomaker.stl` | model of the USB2CAN board itself, used for the preview ghost and `panel.scad` (not committed) |
 | `usb2can_innomaker_clamp_bottom.stl` / `_top.stl` | exported clamp, ready to print (not committed) |
+| `make_usb2can_din_clip.py` | FreeCAD script that builds the DIN rail clip for the clamp (committed). Needs `../Din rail clip/dins_clip_m4_insert.step` |
+| `usb2can_din_clip.step` / `.stl` | the DIN rail clip, ready to print (60 x 21 x 78 mm, 62.5 cm3), built by the script (not committed) |
 
 Only the `.scad` and this README are in git. The original STL files must be in this folder before you open the
 `.scad`.
@@ -39,6 +41,34 @@ Only the `.scad` and this README are in git. The original STL files must be in t
 
 - Bottom: as exported, with the plate flat on the bed.
 - Top: the export is already flipped, so its flat top face lies on the bed.
+
+## DIN rail clip
+
+`make_usb2can_din_clip.py` makes a clip so the clamp snaps onto the 35 mm rail, like the Waveshare USB hub clip.
+The base plate of the clamp lies flat on top of the clip and is held by 2x M4 through its two mounting holes, into
+heat inserts in the clip.
+
+- The profile of `../Din rail clip/dins_clip_m4_insert.step` (60 x 16 mm), extruded to **78 mm along the rail**,
+  exactly as wide as the base plate of the clamp.
+- The mounting holes are 66 mm apart, which does not fit across the 60 mm profile, so they sit **along the rail**,
+  both in the middle (x = 0). The USB2CAN lies with its length across the rail: on the panel the USB end points up
+  or down. It stays within the 60 mm of the clip.
+- A **5 mm thicker top** (top at y = 13 instead of 8). In the middle, under the top, is the cavity between the clip
+  legs, where the original profile has only 5 mm of material. With the extra plate the insert holes are blind and
+  fully in solid material, with 2 mm under them.
+- 2 insert holes **Ø4.8 x 8 mm deep** (M4 heat insert), 66 mm apart, 3.6 mm wall to the ends.
+
+Hardware: 2x M4 heat insert (Ø4.8 hole, up to 8 mm long) and 2x M4x10 bolt (4 mm plate + 6 mm into the insert).
+
+Print it like the other clips: profile flat on the bed, 78 mm tall, PETG or ASA. A clip this wide springs much
+stiffer than the 12 mm original; if it snaps on too hard, lower `WIDTH` in the script (at least about 76 mm, or the
+holes get too close to the ends).
+
+Rebuild from this folder with:
+
+```
+"C:/Program Files/FreeCAD 1.1/bin/FreeCADCmd.exe" -c "exec(open(r'make_usb2can_din_clip.py').read())"
+```
 
 ## Rebuilding the STLs
 
