@@ -26,7 +26,7 @@ between two rims along its long sides. The short sides stay open for USB-C, the 
 
 - Plate 71.6 x 58.7 x 4 mm, 10.6 mm tall overall, volume 19.1 cm3
 - Bosses Ø8 x 5 mm, so there is 5 mm of free space under the board
-- M3 heat insert holes Ø4.0 mm, 7 mm deep (blind)
+- M3 heat insert holes Ø4.1 mm, 7 mm deep (blind)
 - Rims 2.4 mm thick, 0.3 mm clearance per side, flush with the top of the PCB, with a 0.6 mm lead-in chamfer
 - 3 mm deep pockets under everything that sticks out under the PCB (`pin_rows`), so header pins never touch a
   boss or rim. Small notches in the bosses at (13.97, 2.54) and (66.04, 35.56) come from these.

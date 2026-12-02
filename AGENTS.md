@@ -71,6 +71,17 @@ See `robot Bruut/freecad/README.md`.
 - 3D parts such as tubes keep their volume, for drill templates or printing (STL).
 - Use `$fn = 50` or higher for the final render of circles and holes.
 
+## Heat inserts
+
+Standard hole diameters for brass heat inserts in printed parts (smart panel and robot parts):
+
+| Insert | Hole diameter | Variable |
+| --- | --- | --- |
+| M3 | **4.1 mm** | `insert_D` |
+| M4 | 4.8 mm | `insert_D` / `m4_insert_D` |
+
+Use these values in every new or changed model that takes heat inserts; do not pick another size per part.
+
 ## Working with an AI assistant
 
 When asked to design in OpenSCAD, act as an OpenSCAD expert for the OpenAgbot project and follow the standards

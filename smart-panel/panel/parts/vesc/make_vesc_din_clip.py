@@ -40,7 +40,7 @@ CLEAR = 0.5             # Speling per kant tussen de VESC en de randjes
 PLATE_T = 6.0           # Dikte van de plaat bovenop het clipprofiel (genoeg voor een M3 heat insert)
 RIM_T = 3.0             # Dikte van de randjes (in x)
 RIM_H = 3.0             # Hoogte van de randjes boven de plaat; onder de draaduitgang (4.1 mm) blijven
-HOLE_D = 4.0            # M3 heat insert (zelfde maat als de VESC-plaat), doorlopend door de plaat
+HOLE_D = 4.1            # M3 heat insert (standaard 4.1 mm, zie AGENTS.md), doorlopend door de plaat
 NAME = "vesc_din_clip"
 
 WIDTH = VESC_WID + 2 * MARGIN           # Langs de rail

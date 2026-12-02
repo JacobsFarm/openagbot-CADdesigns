@@ -42,7 +42,7 @@ backplate.
 
 - Bolts to the backplate with 4x M5 (Ø5.5 holes), in the strips between VESC 1-2 and 3-4, each with a
   Ø16 x 1.3 mm recess for the washer.
-- Each VESC lies flat on the plate and screws on with 2x M3 into heat inserts (Ø4.0 holes straight through).
+- Each VESC lies flat on the plate and screws on with 2x M3 into heat inserts (Ø4.1 holes straight through).
   `mirror_holes = true` switches to the other diagonal if your VESC has its holes there.
 - The two M5 strips also have 3x M4 insert holes each (Ø4.8, at y = -25, 0, 25) to mount something on top later.
 - `show_vesc = true` shows the VESCs on the plate in the OpenSCAD preview.
@@ -56,7 +56,7 @@ One holder per VESC (106.8 x 25 x 53.5 mm, 63.2 cm3), on the profile of the DIN 
 - The VESC stands with its length across the rail (vertical on the panel). The wires can point up or down.
 - **Clip:** the profile of `dins_clip_m4_insert.step` (60 x 16 mm), extruded over the full width of the holder.
 - **Plate:** 6 mm thick, on top of the clip profile, as long as the VESC plus the rims.
-- **M3 holes:** Ø4.0 for heat inserts, straight through the plate, on **both** diagonals. Your VESC only uses 2 of
+- **M3 holes:** Ø4.1 for heat inserts, straight through the plate, on **both** diagonals. Your VESC only uses 2 of
   them, but it fits whichever diagonal it has. The holes sit outside the clip profile, so they don't hit the clip
   mechanism.
 - **Rims:** at both short ends of the VESC (top and bottom on the panel), 3 mm thick and 3 mm high, 100.8 mm apart
@@ -79,7 +79,7 @@ Settings at the top of the script: `MARGIN` (extra width per side, 3 mm), `CLEAR
 
 | | Mount plate (per 4 VESCs) | DIN rail holder (per VESC) |
 | --- | --- | --- |
-| M3 heat insert (Ø4.0 hole) | 8x | 2x |
+| M3 heat insert (Ø4.1 hole) | 8x | 2x |
 | M3 bolt (base + insert) | 8x | 2x |
 | M5 bolt + washer to the backplate | 4x | - |
 | M4 heat insert (optional, for later) | up to 6x | - |

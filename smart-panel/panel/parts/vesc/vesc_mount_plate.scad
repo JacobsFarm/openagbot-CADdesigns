@@ -32,7 +32,7 @@ washer_depth = 1.3;     // Diepte van de verzinking voor de ring
 m5_edge    = 12;        // Afstand van M5 gat tot boven-/onderrand
 
 // --- M3 heat inserts (VESC op plaat) ---
-insert_D   = 4;       // Gat voor de M3 heat insert
+insert_D   = 4.1;     // Gat voor de M3 heat insert (standaard 4.1 mm, zie AGENTS.md)
 
 // --- M4 heat inserts (later iets bovenop monteren) ---
 // Zitten in dezelfde stroken als de M5 gaten (tussen VESC 1-2 en 3-4)

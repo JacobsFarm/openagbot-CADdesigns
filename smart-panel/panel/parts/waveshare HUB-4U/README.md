@@ -12,7 +12,7 @@ clip. One printed part, no separate back plate.
 | `README.md` | this file (committed) |
 | `make_waveshare_din_clip.py` | FreeCAD script that builds the clip, exports the files below and checks the fit against the hub model (committed). Needs `../Din rail clip/dins_clip_m4_insert.step` |
 | `USB-UHB-4U Waveshare.STEP` | manufacturer model of the hub, from Waveshare (not committed) |
-| `waveshare_hub4u_din_clip.step` / `.stl` | the clip, ready to print (60 x 20 x 90 mm, 66.8 cm3), built by the script (not committed) |
+| `waveshare_hub4u_din_clip.step` / `.stl` | the clip, ready to print (60 x 20 x 90 mm, 66.7 cm3), built by the script (not committed) |
 | `waveshare_usb_hub_4u.stl` | the hub as STL, without the loose cable plug in the STEP (86 x 27.5 x 50 mm, min corner -43, 0, -25) (not committed) |
 
 ## Design
@@ -26,7 +26,7 @@ across (each slot runs 6.6 mm in that direction).
 - A **4 mm thicker top** (top at y = 12 instead of 8). The M3 holes have to sit at ±12.35 mm across the rail (set by
   the hub), right above the cavities of the clip mechanism, where the original profile only has 5 mm of material. With
   the extra plate the holes are blind and fully in solid material, with 2.5 mm under them.
-- 4 insert holes **Ø4.0 x 6.5 mm deep** (M3 heat insert, same size as the VESC plate), at ±12.35 mm across the rail and
+- 4 insert holes **Ø4.1 x 6.5 mm deep** (M3 heat insert, same size as the VESC plate), at ±12.35 mm across the rail and
   5.5 / 84.5 mm along it (3.5 mm wall to the ends).
 - The hole pattern is symmetric, so the hub can be mounted with the USB-A ports on either side of the release lip.
   Choose the side so the release lip stays reachable.
@@ -37,7 +37,7 @@ USB plugs and the bend of the cables.
 
 ## Hardware
 
-- 4x M3 heat insert (Ø4.0 hole, up to 6 mm long)
+- 4x M3 heat insert (Ø4.1 hole, up to 6 mm long)
 - 4x M3x8 hex socket or pan head bolt (2 mm flange + 6 mm into the insert), with a washer, because the flange holes
   are slots
 

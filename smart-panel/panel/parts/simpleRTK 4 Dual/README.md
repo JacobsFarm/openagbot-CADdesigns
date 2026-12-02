@@ -27,7 +27,7 @@ sides. The short sides stay open for the SMA, USB-C and GHS connectors.
 - Plate 71.6 x 58.7 x 4 mm, 10.6 mm tall overall, volume 19.2 cm3
 - Bosses Ø8 x 5 mm, so the PCB underside is 9 mm above the back of the plate and there is 5 mm of free space
   under the board
-- M3 heat insert holes Ø4.0 mm, 7 mm deep (blind)
+- M3 heat insert holes Ø4.1 mm, 7 mm deep (blind)
 - Rims 2.4 mm thick, 0.3 mm clearance per side, flush with the top of the PCB, with a 0.6 mm lead-in chamfer
 - Two 2.5 mm deep slots across the bosses under the header rows, because their pins would otherwise hit the boss
   at (47.63, 43.43)

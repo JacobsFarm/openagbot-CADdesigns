@@ -32,7 +32,7 @@ R         = 3;          // Hoekradius van de plaat
 // --- Bosses met M3 heat inserts ---
 boss_h    = 5;          // Hoogte van de bossen boven de plaat = vrije ruimte onder de PCB
 boss_D    = 8;          // Diameter van een boss
-insert_D  = 4;          // Gat voor de M3 heat insert (zelfde als op de VESC-plaat)
+insert_D  = 4.1;        // Gat voor de M3 heat insert (standaard 4.1 mm, zie AGENTS.md)
 insert_depth = 7;       // Diepte van het insert-gat vanaf de top van de boss (M3 insert 5.7 mm lang)
 
 // --- Randen langs de lange zijden ---

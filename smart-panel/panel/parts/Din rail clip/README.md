@@ -48,6 +48,36 @@ and `dins_clip_m4_insert.stl`. The script that did this originally is not kept.
   horizontal in that orientation.
 - PETG or ASA is recommended over PLA for a clip that has to flex and may get warm in the panel.
 
+## Wall clamp (OpenSCAD rebuild)
+
+`DIN_RAIL_Wall_Clamp.scad` is a parametric rebuild of `DIN_RAIL_Wall_Clamp.stl` (28 x 43.2 x 12 mm, rail slides
+through a top-hat slot). Same coordinates as the STL, so they overlay.
+
+Changes from the original (both versions below):
+
+- The block is solid: no screw-head pocket (`pocket = false`) and no cover needed. A round Ø5.8 mm bolt hole
+  (`hole_w` = `hole_len` = 5.8) runs straight from the front face to the back, through the rail slot; the bolt goes
+  through the slot in the rail web.
+- `corner_extra = 0.3` widens the rail slot by 0.3 mm per side in the four bends of the rail profile (1.2 mm
+  straight, 1.8 mm in the bends, tapering over `corner_taper` = 1.5 mm), so a real rail does not bind in the corners.
+
+With `pocket = true`, `hole_w = 5`, `hole_len = 15` and `corner_extra = 0` it matches the original (pocket from the
+front for `DIN_RAIL_Wall_Clamp_COVER.stl`, 5 x 15 mm slot in the back) to within 0.1 % of the volume.
+
+Slim version, `DIN_RAIL_Wall_Clamp_wide_corners.stl`: 12 mm thick, bolt hole centre at 6 mm.
+
+```
+"C:/Program Files/OpenSCAD/openscad.com" -o DIN_RAIL_Wall_Clamp_wide_corners.stl DIN_RAIL_Wall_Clamp.scad
+```
+
+Thick version, `DIN_RAIL_Wall_Clamp_wide_corners_thick.stl`: 19.5 mm thick. `extra_h` = 6 mm extra on top and
+`extra_bottom` = 1.5 mm below the bolt hole, so the hole centre is 7.5 mm from the bottom edge (and 12 mm from the
+top). The rail slot runs through the full thickness.
+
+```
+"C:/Program Files/OpenSCAD/openscad.com" -D extra_h=6 -D extra_bottom=1.5 -o DIN_RAIL_Wall_Clamp_wide_corners_thick.stl DIN_RAIL_Wall_Clamp.scad
+```
+
 ## After a fresh checkout
 
 1. Download `dins_clip.step` from Printables into this folder.

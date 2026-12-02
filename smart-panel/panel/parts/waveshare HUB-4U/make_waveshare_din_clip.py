@@ -28,7 +28,7 @@ WIDTH = 90.0        # Langs de rail: flens 86 mm + 2 mm rand per kant
 TOP_EXTRA = 4.0     # Extra plaat bovenop het clipprofiel (bovenkant van y = 8 naar y = 12)
 HOLE_ALONG = 39.5   # Hart van de M3 gaten langs de rail (+-), uit de flens van de hub
 HOLE_ACROSS = 12.35 # Hart van de M3 gaten dwars op de rail (+-), midden van de sleufgaten
-HOLE_D = 4.0        # M3 heat insert (zelfde maat als de VESC-plaat)
+HOLE_D = 4.1        # M3 heat insert (standaard 4.1 mm, zie AGENTS.md)
 HOLE_DEPTH = 6.5    # Blind, vanaf de bovenkant; bodem op y = 5.5, 2.5 mm boven de holtes (y = 3)
 TOP_Y = 8.0 + TOP_EXTRA
 NAME = "waveshare_hub4u_din_clip"
