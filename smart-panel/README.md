@@ -7,6 +7,6 @@ boards, plus the wiring between them.
 | Folder | What |
 | --- | --- |
 | [`panel`](panel) | OpenSCAD layout study: does everything fit in the panel (inside 550 x 565 mm), and where does it go? |
-| [`wiring`](wiring) | Wiring of the panel (not started) |
+| [`wiring`](wiring) | Wiring design for 2 VESCs (HTML diagrams and notes, in Dutch); not yet verified on the robot |
 
 All dimensions are in millimetres.

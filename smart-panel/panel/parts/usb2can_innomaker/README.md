@@ -54,11 +54,12 @@ heat inserts in the clip.
   both in the middle (x = 0). The USB2CAN lies with its length across the rail: on the panel the USB end points up
   or down. It stays within the 60 mm of the clip.
 - A **5 mm thicker top** (top at y = 13 instead of 8). In the middle, under the top, is the cavity between the clip
-  legs, where the original profile has only 5 mm of material. With the extra plate the insert holes are blind and
-  fully in solid material, with 2 mm under them.
-- 2 insert holes **Ø4.8 x 8 mm deep** (M4 heat insert), 66 mm apart, 3.6 mm wall to the ends.
+  legs, where the original profile has only 5 mm of material. With the extra plate there is 10 mm of solid material
+  around each insert.
+- 2 insert holes **Ø4.8, all the way through** (M4 heat insert), 66 mm apart, 3.6 mm wall to the ends. Under the
+  top they open into the open cavity between the clip legs, so a longer bolt can stick out on the rail side.
 
-Hardware: 2x M4 heat insert (Ø4.8 hole, up to 8 mm long) and 2x M4x10 bolt (4 mm plate + 6 mm into the insert).
+Hardware: 2x M4 heat insert (Ø4.8 hole, up to 10 mm long) and 2x M4 bolt, M4x10 or longer (4 mm plate + insert).
 
 Print it like the other clips: profile flat on the bed, 78 mm tall, PETG or ASA. A clip this wide springs much
 stiffer than the 12 mm original; if it snaps on too hard, lower `WIDTH` in the script (at least about 76 mm, or the
