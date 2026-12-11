@@ -2,6 +2,8 @@
 
 Schema: **[wiring.html](wiring.html)** (open in de browser; printbaar, met afvinklijst).
 
+CAN-bus hoofdstring met DTM-connectoren: **[can/README.md](can/README.md)** en [can/can_bus_bedrading.html](can/can_bus_bedrading.html). Geel = CAN H = DTM pin 2, groen = CAN L = DTM pin 1, blauw = GND = pin 3.
+
 Stand 5 december 2026. Dit is een **ontwerp** uit de documentatie, facturen en code. Het is niet nagemeten aan de robot.
 
 ## Opbouw in het kort

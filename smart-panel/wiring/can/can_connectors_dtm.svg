@@ -1,0 +1,73 @@
+<svg viewBox="0 0 1180 760" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">
+<defs>
+<radialGradient id="gold" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#d4a62a"/><stop offset="1" stop-color="#7a5a10"/></radialGradient>
+<linearGradient id="blk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5f63"/><stop offset=".5" stop-color="#2d3134"/><stop offset="1" stop-color="#1a1d1f"/></linearGradient>
+<linearGradient id="blk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f53"/><stop offset="1" stop-color="#202325"/></linearGradient>
+<linearGradient id="gry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e7e9"/><stop offset="1" stop-color="#9aa3a8"/></linearGradient>
+<radialGradient id="hole" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#15181a"/></radialGradient>
+<filter id="sh" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity=".3"/></filter>
+</defs>
+<style>.t{font:700 20px Segoe UI,Arial}.s{font:14px Segoe UI,Arial;fill:#333}.b{font:700 16px Segoe UI,Arial}.n{font:700 14px Segoe UI,Arial;fill:#fff}.m{font:700 15px Segoe UI,Arial}</style>
+<rect width="1180" height="760" fill="#fff"/>
+<text x="30" y="38" class="t">DTM 3-polig: pin 1 = groen CAN L · pin 2 = geel CAN H · pin 3 = blauw GND</text>
+<text x="30" y="60" class="s">Gezien op de voorkant. Male en female spiegelen: daarom staat pin 1 bij de male links en bij de female rechts. Volg altijd het cijfer dat op het huis gegoten staat.</text>
+
+<rect x="20" y="80" width="560" height="640" rx="12" fill="#f4f6f7" stroke="#c2cdd1"/>
+<text x="40" y="115" class="t">MALE</text><text x="120" y="115" class="b">DTM04-3P, huis met pinnen (receptacle)</text>
+<text x="40" y="140" class="s">Wedgelock: WM-3P. Contacten: pin (male) maat 20.</text>
+<g filter="url(#sh)">
+<rect x="205.0" y="205.0" width="190" height="110" rx="14" fill="url(#blk)"/>
+<rect x="219.0" y="219.0" width="162" height="82" rx="8" fill="#0e1011"/>
+<rect x="213.0" y="196.0" width="46" height="12" rx="3" fill="url(#blk2)"/>
+<circle cx="252" cy="260" r="15" fill="#2a2e31" stroke="#1c8a3e" stroke-width="5"/>
+<circle cx="252" cy="260" r="7.5" fill="url(#gold)" stroke="#6b4f0d" stroke-width="1"/>
+<circle cx="300" cy="260" r="15" fill="#2a2e31" stroke="#e6b800" stroke-width="5"/>
+<circle cx="300" cy="260" r="7.5" fill="url(#gold)" stroke="#6b4f0d" stroke-width="1"/>
+<circle cx="348" cy="260" r="15" fill="#2a2e31" stroke="#1e5fbf" stroke-width="5"/>
+<circle cx="348" cy="260" r="7.5" fill="url(#gold)" stroke="#6b4f0d" stroke-width="1"/>
+</g>
+<text x="252" y="341.0" text-anchor="middle" class="m">1</text><text x="252" y="360" text-anchor="middle" class="m" fill="#1c8a3e">groen</text><text x="252" y="378" text-anchor="middle" class="m">CAN L</text>
+<text x="300" y="341.0" text-anchor="middle" class="m">2</text><text x="300" y="360" text-anchor="middle" class="m" fill="#e6b800">geel</text><text x="300" y="378" text-anchor="middle" class="m">CAN H</text>
+<text x="348" y="341.0" text-anchor="middle" class="m">3</text><text x="348" y="360" text-anchor="middle" class="m" fill="#1e5fbf">blauw</text><text x="348" y="378" text-anchor="middle" class="m">GND</text>
+<text x="300" y="405" text-anchor="middle" class="s">voorkant (kant waar hij ingestoken wordt): gouden pinnen in een kap</text>
+<g filter="url(#sh)">
+<rect x="240" y="475" width="130" height="90" rx="10" fill="url(#blk)"/>
+<rect x="370" y="475" width="40" height="90" rx="6" fill="url(#blk2)"/>
+<rect x="370" y="490" width="36" height="60" fill="#0e1011"/>
+<rect x="360" y="516" width="44" height="8" rx="3" fill="url(#gold)"/>
+<rect x="190" y="502" width="52" height="36" rx="6" fill="#222"/>
+<rect x="130" y="514" width="62" height="12" fill="#333"/>
+<rect x="150" y="514" width="12" height="12" fill="#e6b800"/><rect x="162" y="514" width="12" height="12" fill="#1c8a3e"/><rect x="174" y="514" width="12" height="12" fill="#1e5fbf"/>
+</g>
+<text x="300" y="625" text-anchor="middle" class="s">zijkant: kap rondom de pinnen, bumpje bovenop voor de klik</text>
+<text x="40" y="690" class="b">Herkennen: je ziet pinnen. In de hoofdlijn is dit de IN en de eindstekker.</text>
+<rect x="600" y="80" width="560" height="640" rx="12" fill="#f4f6f7" stroke="#c2cdd1"/>
+<text x="620" y="115" class="t">FEMALE</text><text x="740" y="115" class="b">DTM06-3S, stekker met sockets (plug)</text>
+<text x="620" y="140" class="s">Wedgelock: WM-3S. Contacten: socket (female) maat 20.</text>
+<g filter="url(#sh)">
+<rect x="795.0" y="212.0" width="170" height="96" rx="12" fill="url(#blk2)"/>
+<rect x="801.0" y="196.0" width="158" height="22" rx="6" fill="url(#blk)"/>
+<rect x="850" y="200.0" width="60" height="10" rx="3" fill="#15181a"/>
+<circle cx="832" cy="264" r="15" fill="url(#hole)" stroke="#1e5fbf" stroke-width="5"/>
+<circle cx="832" cy="264" r="6" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<circle cx="880" cy="264" r="15" fill="url(#hole)" stroke="#e6b800" stroke-width="5"/>
+<circle cx="880" cy="264" r="6" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<circle cx="928" cy="264" r="15" fill="url(#hole)" stroke="#1c8a3e" stroke-width="5"/>
+<circle cx="928" cy="264" r="6" fill="none" stroke="url(#gold)" stroke-width="4"/>
+</g>
+<text x="832" y="341.0" text-anchor="middle" class="m">3</text><text x="832" y="360" text-anchor="middle" class="m" fill="#1e5fbf">blauw</text><text x="832" y="378" text-anchor="middle" class="m">GND</text>
+<text x="880" y="341.0" text-anchor="middle" class="m">2</text><text x="880" y="360" text-anchor="middle" class="m" fill="#e6b800">geel</text><text x="880" y="378" text-anchor="middle" class="m">CAN H</text>
+<text x="928" y="341.0" text-anchor="middle" class="m">1</text><text x="928" y="360" text-anchor="middle" class="m" fill="#1c8a3e">groen</text><text x="928" y="378" text-anchor="middle" class="m">CAN L</text>
+<text x="880" y="405" text-anchor="middle" class="s">voorkant: gaatjes met gouden sockets, klikarm bovenop</text>
+<g filter="url(#sh)">
+<rect x="810" y="486" width="130" height="74" rx="10" fill="url(#blk2)"/>
+<path d="M820 486 L840 462 L935 462 L940 486 Z" fill="url(#blk)"/>
+<rect x="845" y="466" width="60" height="8" rx="3" fill="#15181a"/>
+<rect x="802" y="514" width="12" height="12" fill="url(#gry)"/>
+<rect x="940" y="502" width="52" height="36" rx="6" fill="#222"/>
+<rect x="992" y="514" width="62" height="12" fill="#333"/>
+<rect x="1010" y="514" width="12" height="12" fill="#e6b800"/><rect x="1022" y="514" width="12" height="12" fill="#1c8a3e"/><rect x="1034" y="514" width="12" height="12" fill="#1e5fbf"/>
+</g>
+<text x="880" y="625" text-anchor="middle" class="s">zijkant: klikarm (latch) over het huis</text>
+<text x="620" y="690" class="b">Herkennen: je ziet gaatjes en een klikarm. Dit is de OUT en de tak.</text>
+</svg>
