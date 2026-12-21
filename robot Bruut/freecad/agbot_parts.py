@@ -408,7 +408,7 @@ def stepper_plate():
         tools.append(rotated(slot, a))
     for a in (P.steer_plate_extra_hole_angle, P.steer_plate_extra_hole_angle + 180.0):
         r = P.steer_plate_extra_hole_r
-        tools.append(cyl(P.steer_plate_extra_hole_dia, t + 2, "z", r * math.cos(math.radians(a)),
+        tools.append(cyl(P.m16_bolt_diameter, t + 2, "z", r * math.cos(math.radians(a)),
                          r * math.sin(math.radians(a)), zc))
     return moved(rotated(plate.cut(tools), 90.0), z=P.z_stepper_plate_bot)
 

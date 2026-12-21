@@ -15,6 +15,7 @@ chassis_length = 1000   # kies een veelvoud van 50
 grid_step = 50   # universele stapgrootte voor alle gaten
 
 # bolt diameters
+m16_bolt_diameter = 17.0
 m12_bolt_diameter = 12.4
 m10_bolt_diameter = 10.4
 m8_bolt_diameter = 8.4
@@ -139,8 +140,7 @@ steer_plate_center_hole = 61.0   # gat voor de planeetkast
 steer_plate_slot_width = 7.0   # NEMA34 sleuven op de diagonalen
 steer_plate_slot_r_in = 44.14
 steer_plate_slot_r_out = 54.14
-steer_plate_extra_hole_dia = 17.0   # twee extra gaten op r 65
-steer_plate_extra_hole_r = 65.0
+steer_plate_extra_hole_r = 65.0   # twee M16 gaten (m16_bolt_diameter)
 steer_plate_extra_hole_angle = 120.0
 
 # lagerplaten: zelfde buitenmaat, middengat voor het lager, patroon UCF205

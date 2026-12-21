@@ -18,15 +18,14 @@
  @media print{body{padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <h1>CAN-bus bedrading: hoofdstring</h1>
-<p>Eén bus, één rechte lijn: Jetson → 4× VESC → accu → Linak / overige CAN-onderdelen. Kabel 20 AWG, 3 aders, Deutsch DTM-connectoren.</p>
+<p>Eén bus, één rechte lijn: Jetson → 4× VESC → accu → Linak / overige CAN-onderdelen. Kabel 20 AWG, 2 aders, Deutsch DT-connectoren (2-polig).</p>
 
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0">
- <div style="flex:1;min-width:220px;border:3px solid #e6b800;border-radius:8px;padding:10px 14px;background:#fffbe6"><div style="font:700 22px Segoe UI,Arial">🟡 Geel = CAN H</div><div style="font:700 18px Segoe UI,Arial">DTM pin 2</div></div>
- <div style="flex:1;min-width:220px;border:3px solid #1c8a3e;border-radius:8px;padding:10px 14px;background:#ebf7ef"><div style="font:700 22px Segoe UI,Arial">🟢 Groen = CAN L</div><div style="font:700 18px Segoe UI,Arial">DTM pin 1</div></div>
- <div style="flex:1;min-width:220px;border:3px solid #1e5fbf;border-radius:8px;padding:10px 14px;background:#eaf1fb"><div style="font:700 22px Segoe UI,Arial">🔵 Blauw = GND</div><div style="font:700 18px Segoe UI,Arial">DTM pin 3</div></div>
+ <div style="flex:1;min-width:220px;border:3px solid #e6b800;border-radius:8px;padding:10px 14px;background:#fffbe6"><div style="font:700 22px Segoe UI,Arial">🟡 Geel = CAN H</div><div style="font:700 18px Segoe UI,Arial">DT pin 2</div></div>
+ <div style="flex:1;min-width:220px;border:3px solid #1c8a3e;border-radius:8px;padding:10px 14px;background:#ebf7ef"><div style="font:700 22px Segoe UI,Arial">🟢 Groen = CAN L</div><div style="font:700 18px Segoe UI,Arial">DT pin 1</div></div>
 </div>
-<p>De cijfers 1, 2 en 3 staan op het huis gegoten. Volg die en tel niet zelf. Op de voorkant gezien staat pin 1 bij de male (pinnen) links en bij de female (gaatjes) rechts. Steek je ze in elkaar, dan komt pin 1 op pin 1. <b>Op de VESC (JST-GH) zijn de nummers anders</b>: geel naar pin 2, groen naar pin 3, blauw naar pin 4.</p>
-<img src="can_connectors_dtm.svg" alt="DTM 3-polig pinout, male en female" style="width:100%;max-width:900px;border:1px solid #c2cdd1;border-radius:6px">
+<p>De cijfers 1 en 2 staan op het huis gegoten. Volg die en tel niet zelf. <b>Op de VESC (JST-GH) zijn de nummers anders</b>: geel naar pin 2, groen naar pin 3.</p>
+<img src="can_connectors_dt.svg" alt="DT 2-polig pinout, male en female" style="width:100%;max-width:900px;border:1px solid #c2cdd1;border-radius:6px">
 
 <h2>1. Overzicht</h2>
 <svg viewBox="0 0 1180 330" xmlns="http://www.w3.org/2000/svg">
@@ -34,16 +33,16 @@
  <rect x="110" y="228" width="990" height="24" rx="4" fill="#263238"/>
  <path d="M110 234H1100" stroke="#e6b800" stroke-width="3"/>
  <path d="M110 240H1100" stroke="#1c8a3e" stroke-width="3"/>
- <path d="M110 246H1100" stroke="#1e5fbf" stroke-width="3"/>
+ 
 
  <!-- drops + nodes -->
  <g id="drops">
-  <g transform="translate(330 0)"><rect x="-10" y="186" width="20" height="44" fill="#263238"/><path d="M-5 186V234" stroke="#e6b800" stroke-width="3"/><path d="M0 186V240" stroke="#1c8a3e" stroke-width="3"/><path d="M5 186V246" stroke="#1e5fbf" stroke-width="3"/></g>
-  <g transform="translate(470 0)"><rect x="-10" y="186" width="20" height="44" fill="#263238"/><path d="M-5 186V234" stroke="#e6b800" stroke-width="3"/><path d="M0 186V240" stroke="#1c8a3e" stroke-width="3"/><path d="M5 186V246" stroke="#1e5fbf" stroke-width="3"/></g>
-  <g transform="translate(610 0)"><rect x="-10" y="186" width="20" height="44" fill="#263238"/><path d="M-5 186V234" stroke="#e6b800" stroke-width="3"/><path d="M0 186V240" stroke="#1c8a3e" stroke-width="3"/><path d="M5 186V246" stroke="#1e5fbf" stroke-width="3"/></g>
-  <g transform="translate(750 0)"><rect x="-10" y="186" width="20" height="44" fill="#263238"/><path d="M-5 186V234" stroke="#e6b800" stroke-width="3"/><path d="M0 186V240" stroke="#1c8a3e" stroke-width="3"/><path d="M5 186V246" stroke="#1e5fbf" stroke-width="3"/></g>
-  <g transform="translate(900 0)"><rect x="-10" y="186" width="20" height="44" fill="#263238"/><path d="M-5 186V234" stroke="#e6b800" stroke-width="3"/><path d="M0 186V240" stroke="#1c8a3e" stroke-width="3"/><path d="M5 186V246" stroke="#1e5fbf" stroke-width="3"/></g>
-  <g transform="translate(1030 0)"><rect x="-10" y="186" width="20" height="44" fill="#263238"/><path d="M-5 186V234" stroke="#e6b800" stroke-width="3"/><path d="M0 186V240" stroke="#1c8a3e" stroke-width="3"/><path d="M5 186V246" stroke="#1e5fbf" stroke-width="3"/></g>
+  <g transform="translate(330 0)"><rect x="-10" y="186" width="20" height="44" fill="#263238"/><path d="M-5 186V234" stroke="#e6b800" stroke-width="3"/><path d="M0 186V240" stroke="#1c8a3e" stroke-width="3"/></g>
+  <g transform="translate(470 0)"><rect x="-10" y="186" width="20" height="44" fill="#263238"/><path d="M-5 186V234" stroke="#e6b800" stroke-width="3"/><path d="M0 186V240" stroke="#1c8a3e" stroke-width="3"/></g>
+  <g transform="translate(610 0)"><rect x="-10" y="186" width="20" height="44" fill="#263238"/><path d="M-5 186V234" stroke="#e6b800" stroke-width="3"/><path d="M0 186V240" stroke="#1c8a3e" stroke-width="3"/></g>
+  <g transform="translate(750 0)"><rect x="-10" y="186" width="20" height="44" fill="#263238"/><path d="M-5 186V234" stroke="#e6b800" stroke-width="3"/><path d="M0 186V240" stroke="#1c8a3e" stroke-width="3"/></g>
+  <g transform="translate(900 0)"><rect x="-10" y="186" width="20" height="44" fill="#263238"/><path d="M-5 186V234" stroke="#e6b800" stroke-width="3"/><path d="M0 186V240" stroke="#1c8a3e" stroke-width="3"/></g>
+  <g transform="translate(1030 0)"><rect x="-10" y="186" width="20" height="44" fill="#263238"/><path d="M-5 186V234" stroke="#e6b800" stroke-width="3"/><path d="M0 186V240" stroke="#1c8a3e" stroke-width="3"/></g>
  </g>
  <!-- Jetson: bus start -->
  <rect x="40" y="110" width="140" height="76" rx="6" class="nodeJ"/>
@@ -51,7 +50,7 @@
  <text x="110" y="160" text-anchor="middle" font-size="12" fill="#cfd8dc" font-family="Segoe UI,Arial">Innomaker USB2CAN</text>
  <text x="110" y="177" text-anchor="middle" font-size="12" fill="#cfd8dc" font-family="Segoe UI,Arial">can1</text>
  <rect x="104" y="186" width="12" height="42" fill="#263238"/>
- <path d="M106 186V234" stroke="#e6b800" stroke-width="3"/><path d="M110 186V240" stroke="#1c8a3e" stroke-width="3"/><path d="M114 186V246" stroke="#1e5fbf" stroke-width="3"/>
+ <path d="M106 186V234" stroke="#e6b800" stroke-width="3"/><path d="M110 186V240" stroke="#1c8a3e" stroke-width="3"/>
  <!-- VESC nodes -->
  <g class="t" text-anchor="middle">
   <rect x="285" y="116" width="90" height="70" rx="6" class="node"/><text x="330" y="146">VESC 1</text><text x="330" y="166" class="small">CAN ID 1</text>
@@ -80,44 +79,42 @@
  <text x="40" y="30" class="h">Legenda</text>
  <rect x="40" y="40" width="14" height="14" fill="#e6b800"/><text x="62" y="52" class="small">CAN H (geel)</text>
  <rect x="160" y="40" width="14" height="14" fill="#1c8a3e"/><text x="182" y="52" class="small">CAN L (groen)</text>
- <rect x="285" y="40" width="14" height="14" fill="#1e5fbf"/><text x="307" y="52" class="small">CAN GND (blauw)</text>
+ 
  <text x="40" y="82" class="muted">Rechte lijn, geen sterpunten. Onder elke kast hangt een korte stub (max 30 cm) naar het apparaat. Alleen de twee uiteinden krijgen 120 Ω.</text>
 </svg>
 
 <h2>2. Draadkleuren</h2>
 <table>
- <tr><th>Kleur</th><th>Functie</th><th>DTM-pin</th><th>Opmerking</th></tr>
+ <tr><th>Kleur</th><th>Functie</th><th>DT-pin</th><th>Opmerking</th></tr>
  <tr><td><span class="sw" style="background:#e6b800"></span>Geel</td><td><b>CAN H</b></td><td>2</td><td>Standaard CAN-kleurcode (CiA 303-1, ook J1939): H = geel</td></tr>
  <tr><td><span class="sw" style="background:#1c8a3e"></span>Groen</td><td><b>CAN L</b></td><td>1</td><td>Standaard: L = groen. Geel + groen samen twisten (±1 draai per 2 cm)</td></tr>
- <tr><td><span class="sw" style="background:#1e5fbf"></span>Blauw</td><td><b>CAN GND</b></td><td>3</td><td>Referentiemassa, geen CAN-standaardkleur (normaal zwart/bruin), maar prima als je het consequent houdt</td></tr>
 </table>
-<p>Alle drie goed te gebruiken. Geel en groen zijn de gangbare CAN-kleuren; blauw is niet standaard, dus gebruik het alleen voor GND en nergens anders op de robot voor iets anders in dezelfde kabelboom. Geen 5 V of accuplus op de bus meenemen.</p>
+<p>Geel en groen zijn de gangbare CAN-kleuren. Geen 5 V of accuplus op de bus meenemen.</p>
+<div class="note"><b>Massa van de Jetson-adapter:</b> de Innomaker is geïsoleerd en heeft een referentie nodig. Trek een losse draad van DB9 pin 3 naar VESC JST-GH pin 4 (niet door de DT). Zonder die draad kun je willekeurige CAN-fouten krijgen.</div>
 
-<h2>3. DTM-connectoren</h2>
+<h2>3. DT-connectoren (2-polig)</h2>
 <table>
  <tr><th>Onderdeel</th><th>Deutsch type</th><th>Opmerking</th></tr>
- <tr><td>Stekker met contacten (female/socket)</td><td>DTM06-3S + wedgelock WM-3S</td><td>Hoort bij het uiteinde dat <b>stroomafwaarts</b> (richting Linak) wijst</td></tr>
- <tr><td>Huis met pinnen (male/pin)</td><td>DTM04-3P + wedgelock WM-3P</td><td>Hoort bij het uiteinde dat <b>stroomopwaarts</b> (richting Jetson) wijst</td></tr>
- <tr><td>Contacten</td><td>Maat 20, voor 20 AWG</td><td>Pin en socket apart bestellen; gebruik een echte DTM-krimptang, geen universele</td></tr>
+ <tr><td>Stekker met contacten (female/socket)</td><td>DT06-2S + wedgelock W2S</td><td>Hoort bij het uiteinde dat <b>stroomafwaarts</b> (richting Linak) wijst</td></tr>
+ <tr><td>Huis met pinnen (male/pin)</td><td>DT04-2P + wedgelock W2P</td><td>Hoort bij het uiteinde dat <b>stroomopwaarts</b> (richting Jetson) wijst</td></tr>
+ <tr><td>Contacten</td><td>Maat 16, voor 20 AWG</td><td>Pin en socket apart bestellen; gebruik een echte Deutsch-krimptang</td></tr>
 </table>
-<p>Controleer de exacte artikelnummers van contacten en wedges bij je leverancier (DTM wordt ook in 2, 4, 6, 8 en 12 polen geleverd; 3 polen is genoeg zolang je geen afscherming wilt doorlussen, bij 4 polen is pin 4 afscherming).</p>
+<p>Controleer de artikelnummers bij je leverancier.</p>
 
-<h3>Pinout op elke DTM (gezien vanaf de voorkant van de pin-/socketzijde)</h3>
+<h3>Pinout op elke DT</h3>
 <table>
  <tr><th>Pin</th><th>Kleur</th><th>Signaal</th></tr>
  <tr><td>1</td><td>Groen</td><td>CAN L</td></tr>
  <tr><td>2</td><td>Geel</td><td>CAN H</td></tr>
- <tr><td>3</td><td>Blauw</td><td>CAN GND</td></tr>
 </table>
-<p>De pinnummers staan op het huis gegoten; volg die en niet je eigen telling.</p>
 
 <h2>4. Per apparaat</h2>
 <table>
- <tr><th>Apparaat</th><th>Aansluiting</th><th>Geel (H)</th><th>Groen (L)</th><th>Blauw (GND)</th><th>Let op</th></tr>
- <tr><td>Jetson / Innomaker USB2CAN</td><td>DB9 male</td><td>pin 7</td><td>pin 2</td><td>pin 3</td><td>Pin 1 (5 V) niet aansluiten. Jumper voor 120 Ω op de print aanzetten. 20 cm tot VESC 1</td></tr>
- <tr><td>VESC 1 t/m 4</td><td>JST-GH 4-pin CAN</td><td>pin 2</td><td>pin 3</td><td>pin 4</td><td><b>Pin 1 (+5 V) niet aansluiten.</b> Geen terminatie op de VESC. Stub max 30 cm. Het JST-GH-contact neemt geen 20 AWG: maak het stukje naar de VESC met 26 AWG</td></tr>
- <tr><td>Accu (AS150U datakabel)</td><td>afgeschermde 4-aderige kabel</td><td>pin 2</td><td>pin 3</td><td>niet nodig</td><td>Accu heeft geen CAN GND-pin en geen terminatie; massa deelt hij via de minpool. Blauw aan accuzijde afisoleren. Pinnummers en aderkleuren van de datakabel zijn nog niet bevestigd door Battery Labs: eerst doorbellen</td></tr>
- <tr><td>Linak / overig</td><td>volgens datasheet</td><td>CAN H</td><td>CAN L</td><td>GND</td><td>Check baudrate en of het apparaat zelf termineert. Het laatste apparaat in de lijn krijgt de eindweerstand</td></tr>
+ <tr><th>Apparaat</th><th>Aansluiting</th><th>Geel (H)</th><th>Groen (L)</th><th>Let op</th></tr>
+ <tr><td>Jetson / Innomaker USB2CAN</td><td>DB9 male</td><td>pin 7</td><td>pin 2</td><td>Pin 1 (5 V) niet aansluiten. Jumper voor 120 Ω op de print aanzetten. 20 cm tot VESC 1</td></tr>
+ <tr><td>VESC 1 t/m 4</td><td>JST-GH 4-pin CAN</td><td>pin 2</td><td>pin 3</td><td><b>Pin 1 (+5 V) niet aansluiten.</b> Geen terminatie op de VESC. Stub max 30 cm. Het JST-GH-contact neemt geen 20 AWG: soldeer vlak bij de VESC een kort stukje dunnere draad aan</td></tr>
+ <tr><td>Accu (AS150U datakabel)</td><td>afgeschermde 4-aderige kabel</td><td>pin 2</td><td>pin 3</td><td>Accu heeft geen terminatie; massa deelt hij via de minpool. Dun rood = CAN H (naar geel), dun zwart = CAN L (naar groen)</td></tr>
+ <tr><td>Linak / overig</td><td>volgens datasheet</td><td>CAN H</td><td>CAN L</td><td>Check baudrate en of het apparaat zelf termineert. Het laatste apparaat in de lijn krijgt de eindweerstand</td></tr>
 </table>
 
 <div class="warn"><b>Let op:</b> VESC-pin 1 en Innomaker-pin 1 zijn 5 V-uitgangen. Nooit koppelen: twee voedingen tegen elkaar.</div>
@@ -125,7 +122,7 @@
 <h2>5. Terminatie</h2>
 <ul>
  <li><b>Begin (Jetson):</b> 120 Ω zit op de Innomaker, jumper naast de DB9 aanzetten.</li>
- <li><b>Einde:</b> DTM-eindstekker met 120 Ω tussen pin 1 en 2, op de laatste vrije connector van de lijn (na Linak/overig). Als er geen Linak meer komt is de accu het laatste apparaat en gaat de eindstekker daarachter.</li>
+ <li><b>Einde:</b> DT-eindstekker met 120 Ω tussen pin 1 en 2, op de laatste vrije connector van de lijn (na Linak/overig). Als er geen Linak meer komt is de accu het laatste apparaat en gaat de eindstekker daarachter.</li>
  <li>VESC's en accu termineren <b>niet</b>. Dus geen weerstand op de VESC-print of in de accu.</li>
  <li>Meten met alles uit (accu los, USB los) over H en L: ±60 Ω = goed, ±120 Ω = één kant mist, open = niets.</li>
 </ul>
@@ -133,9 +130,9 @@
 <h2>6. Bouwregels</h2>
 <ul>
  <li>Volgorde precies zoals in het schema; geen T-stuk op de hoofdlijn zonder stub &lt; 30 cm.</li>
- <li>20 AWG-kabel: geel/groen twisten, blauw er langs. Liefst in één afgeschermde kabel, afscherming aan één kant (Jetson-zijde) aan massa.</li>
+ <li>20 AWG-kabel: geel/groen twisten. Liefst in één afgeschermde kabel, afscherming aan één kant (Jetson-zijde) aan massa.</li>
  <li>Niet parallel naast de fasekabels van de motoren of de accuhoofdkabels leggen; kruisen onder 90° is goed.</li>
- <li>Per VESC-aansluiting: één DTM in (3P), één DTM uit (3S) en daartussen een stub van maximaal 30 cm naar de VESC. Pigtails zo kort mogelijk.</li>
+ <li>Per VESC-aansluiting: één DT in (2P), één DT uit (2S) en daartussen een stub van maximaal 30 cm naar de VESC. Pigtails zo kort mogelijk.</li>
  <li>Elke aansluiting op een lange kabelboom: trekontlasting, wedgelock erin, afdichting op de ongebruikte kamers.</li>
 </ul>
 
@@ -144,7 +141,7 @@
 <h2>7. Controle voor de eerste keer aanzetten</h2>
 <ol>
  <li>Doorgangstest per ader, van Jetson tot einde.</li>
- <li>H→L ±60 Ω; H→GND en L→GND hoog ohmig.</li>
+ <li>H→L ±60 Ω; H en L naar accu-min hoog ohmig.</li>
  <li>Geen 5 V op de bus; accu en USB nog los.</li>
  <li>Eerst één VESC erop, daarna steeds één erbij; accu als laatste.</li>
  <li><code>candump can1</code> op de Jetson: je moet VESC-statusframes zien.</li>

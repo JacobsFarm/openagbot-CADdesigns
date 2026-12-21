@@ -6,6 +6,7 @@ chassis_length = 1000; //kies een veelvoud van 50
 grid_step = 50; // Universele stapgrootte voor alle gaten
 
 // bolt diameters
+m16_bolt_diameter = 17;   //dikte van de gaten van m16 bout (ISO 273 fijn)
 m12_bolt_diameter = 12.4; //dikte van de gaten van m12 bout
 m10_bolt_diameter = 10.4; //dikte van de gaten van m10 bout
 m8_bolt_diameter = 8.4; //dikte van de gaten van m8 bout  
@@ -95,7 +96,21 @@ axle_hole_distance = 40; //hoogte vanaf de onderkant tot de wiel ophanging
 axle_flat_width = axle_dia; // Gebruikt 10.3 uit parameters 
 axle_round_dia = bolt_dia;  // Gebruikt 14.2 uit parameters
 
-// --- Caster Wheel Parameters ---  
+// --- Plate stepper motor (steering, NEMA34 + planetary gearbox, parts/plate_stepper_motor.scad) ---
+// Bolt holes: m10_bolt_diameter, pattern = bracket top plate turned 90 degrees
+steer_plate_length           = bracket_top_hole_dist_y + beam_profile; // 190, along X
+steer_plate_width            = 160;    // along Y
+steer_plate_thick            = 5;
+steer_plate_hole_dist_x      = bracket_top_hole_dist_y; // 150, same pattern as the bracket top plate
+steer_plate_hole_dist_y      = bracket_top_hole_dist_x; // 100
+steer_plate_center_hole      = 61;     // opening for the gearbox centring boss
+steer_plate_slot_width       = 7;      // NEMA34 bolt slots on the diagonals
+steer_plate_slot_r_in        = 44.14;  // radius of the inner slot end (slot centre line)
+steer_plate_slot_r_out       = 54.14;  // radius of the outer slot end (slot centre line)
+steer_plate_extra_hole_r     = 65;     // two M16 holes (m16_bolt_diameter), diametrically opposite
+steer_plate_extra_hole_angle = 120;    // degrees; second hole at +180
+
+// --- Caster Wheel Parameters ---
 bracket_width            = 80;  
 bracket_thickness        = 4;
 caster_wheel_axle_width  = 130;   
