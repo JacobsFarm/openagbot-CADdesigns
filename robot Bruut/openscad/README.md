@@ -22,7 +22,7 @@ the main assemblies, which are the root entry points.
 | `parts/` | The geometry of each physical part (plates and beams). The `difference` logic for bolt holes lives here. |
 | `assemblies/` | Combines parts into functional groups, such as a complete wheel unit or the chassis frame. |
 | `templates/` | Drill templates and drill bushings, 3D-printable jigs for drilling the real parts. |
-| `imports/` | External STL models (hub motor, tyre, reducer). Not all STLs are in git, see `imports/notes.txt`. |
+| `imports/` | External STL models (hub motor, tyre, reducer, bearing). Not in git, see `imports/README.md` for the links. |
 | `accessories/` | Mounts for add-ons: Daheng camera and USB2CAN converter. |
 
 ## Files
@@ -36,6 +36,9 @@ the main assemblies, which are the root entry points.
 | `parts/main_base_plate.scad` | Primary connecting plate for the upper structure (laser-cut). |
 | `parts/upright_wall.scad` | Vertical side walls including structural reinforcements (hulls). |
 | `parts/protection_cover.scad` | Outer protective shell that covers the electronics and mechanical parts. |
+| `parts/plate_stepper_motor.scad` | Plate that carries the NEMA34 + PX86 gearbox above a steered front wheel (laser-cut). |
+| `parts/stepper_motor_axle.scad` | Kingpin: 35 mm steering shaft in the UCFL207 bearings, with weld spigot and 16 mm stub (turned). |
+| `parts/plate_feet_stepper_motor.scad` | Foot of the kingpin, bolts on the 4 centre holes of the bracket top plate (laser-cut). |
 | `assemblies/wheel_unit_asm.scad` | Hub motor with the top and side plates of the mounting bracket. |
 | `assemblies/chassis_frame_asm.scad` | Beams, base plate and covers as the main structural frame. |
 | `assemblies/chassis_beam_construct_asm.scad` | Chassis beams with the bracket top plates. |

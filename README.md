@@ -82,7 +82,7 @@ laser cut: 8 side plates, 8 axle brackets and 4 top plates for the whole robot. 
 sheet metal shop can make them.
 
 Besides the robot itself the folder holds the printable drill templates and bushings, and mounts for a Daheng camera
-and a USB2CAN converter. The hub motor, tyre and reducer STLs are not in the repo: see `imports/notes.txt` for where to
+and a USB2CAN converter. The hub motor, tyre and reducer STLs are not in the repo: see `imports/README.md` for where to
 get them.
 
 Full layout and file descriptions: [robot Bruut/openscad/README.md](robot%20Bruut/openscad/README.md).

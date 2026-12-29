@@ -16,3 +16,8 @@ robot Bruut/openscad/parts/**
 !robot Bruut/openscad/parts/**/README.md
 # Own steering motor plate (HiCAD export), the reference the FreeCAD model is rebuilt from.
 !robot Bruut/openscad/parts/PLOATIE 2.STP
+
+# Imported third-party models stay local, imports/README.md has the download links.
+robot Bruut/openscad/imports/*
+!robot Bruut/openscad/imports/README.md
+!robot Bruut/openscad/imports/step_to_stl.py
