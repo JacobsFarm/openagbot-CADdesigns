@@ -8,7 +8,7 @@ import math
 # =====================================================================
 
 # Global Chassis Dimensions
-chassis_width = 750   # kies een veelvoud van 50
+chassis_width = 1050   # kies een veelvoud van 50
 chassis_length = 1000   # kies een veelvoud van 50
 
 # Modulair gatenpatroon
@@ -23,7 +23,7 @@ m6_bolt_diameter = 6.4
 
 # Bereiken voor de robot afmetingen
 chassis_width_min = 350
-chassis_width_max = 850
+chassis_width_max = 1050
 chassis_length_min = 700
 chassis_length_max = 1100
 base_length_min = 800
@@ -32,8 +32,10 @@ base_length_max = 1300
 # Beam profile (gekocht)
 beam_profile = 40
 beam_thickness = 2
-beam_length_1 = 1000   # onderste balken (dwars, x-richting)
+beam_length_1 = 1500   # onderste balken (dwars, x-richting)
 beam_length_2 = 1300   # bovenste balken (lengte, y-richting)
+upper_beam_offset_x = 150   # hart wiel -> hart bovenste balk (stuurkop zit ertussen)
+beam_1_hole_max_x = chassis_width_max / 2 + upper_beam_offset_x + grid_step   # buitenste gat onderste balk
 
 # Upright & cover
 base_plate_length = 1300
@@ -119,60 +121,96 @@ m10_nut_m = 8.4
 m8_head_af = 13
 m8_head_k = 5.3
 m8_nut_m = 6.8
+m6_head_af = 10
+m6_head_k = 4
+m6_nut_m = 5
+m14_head_af = 22
+m14_head_k = 8.8
+m14_nut_m = 12.8
 rod_dia = 10
 
 rear_bolt_nut_clearance = 3   # draaduiteinde onder de moer
 
 
 # =====================================================================
-# Nieuw voor FreeCAD: stuurconstructie voorwielen
-# Afgeleid van de foto's (niet in de OpenSCAD bestanden aanwezig)
+# Stuurconstructie voorwielen
+# Onderdelen uit de OpenSCAD bestanden en STEP modellen, de opbouw volgens de foto's
 # =====================================================================
 steering_gap = 55   # bovenkant top plate -> onderkant onderste balken; achter gevuld door houten blok
 steer_left_deg = 0.0   # stuurhoek linkervoorwiel (+ = naar links)
 steer_right_deg = 0.0   # stuurhoek rechtervoorwiel
 
-# stappenmotorplaat (STEP "PLOATIE 2"): 190 x 160 x 5, 150 x 100 gatenpatroon
+# plate_stepper_motor: 190 x 160 x 5, 150 x 100 gatenpatroon. Drie per wiel: motorplaat, lagerplaat op en lagerplaat onder de onderste balken
 steer_plate_length = bracket_top_hole_dist_y + beam_profile   # 190, langs y
 steer_plate_width = 160   # langs x
 steer_plate_thick = 5
-steer_plate_center_hole = 61.0   # gat voor de planeetkast
+steer_plate_center_hole = 73.5   # gat voor de centreerrand van 73 mm (PX86 / NEMA34)
 steer_plate_slot_width = 7.0   # NEMA34 sleuven op de diagonalen
 steer_plate_slot_r_in = 44.14
 steer_plate_slot_r_out = 54.14
-steer_plate_extra_hole_r = 65.0   # twee M16 gaten (m16_bolt_diameter)
+steer_plate_extra_hole_r = 65.0   # twee gaten (m16_bolt_diameter) voor het UCFL207 lager
 steer_plate_extra_hole_angle = 120.0
 
-# lagerplaten: zelfde buitenmaat, middengat voor het lager, patroon UCF205
-bearing_plate_center_hole = 40.0
+# plate_feet_stepper_motor: voet van de kingpin op de top plate (4x M8 op 50 x 50)
+stepper_feet_size = 100
+stepper_feet_thick = 5
+stepper_feet_axle_clearance = 0.1
 
-# draaipunt-flens op de top plate (4x M8 op 50 x 50)
-hub_flange_dia = 90
-hub_flange_thick = 8
+# stepper_motor_axle (kingpin)
+stepper_axle_dia = 35
+stepper_axle_length = 152   # lengte van het 35 mm deel
+stepper_axle_spigot_dia = 20
+stepper_axle_spigot_length = 5
+stepper_axle_spigot_chamfer = 3
+stepper_axle_stub_dia = 20
+stepper_axle_stub_length = 20
+stepper_axle_key_width = 5
+stepper_axle_key_depth = 3
+stepper_axle_key_length = 16
 
-# stuuras en flenslagers (UCF205, blauw)
-shaft_dia = 25
-bearing_flange = 95
-bearing_flange_thick = 13
-bearing_total_height = 33
-bearing_boss_dia = 60
-bearing_bolt_pitch = 76.5
-bearing_bolt_hole = 12.5
-bearing_ring_dia = 38
-bearing_ring_len = 36
+# flenslager UCFL207 (blauw), maten uit UCFL-207.stp
+bearing_width = 90   # huis, dwars op de boutgaten
+bearing_ear_dia = 31
+bearing_bolt_pitch = 130
+bearing_bolt_hole = 16
+bearing_flange_thick = 14   # onder de boutkop
+bearing_housing_height = 34
+bearing_total_height = 44.4   # montagevlak -> einde binnenring
+bearing_ring_dia = 48
+bearing_ring_start = 1.5   # montagevlak -> begin binnenring
+bearing_race_dia = 72
+bearing_race_start = 9
+bearing_race_len = 20
 
-# koppeling en stappenmotor (NEMA34 + 5:1 planeetkast)
-coupling_dia = 40
-coupling_len = 45
-coupling_gap = 8   # bovenkant bovenste lager -> onderkant koppeling
-stepper_plate_clearance = 55   # bovenkant bovenste lager -> onderkant stappenmotorplaat
-gearbox_size = 90
-gearbox_len = 85
-gearbox_pilot_dia = 60
+# klauwkoppeling D45 L66, 16 x 20 mm met spiebanen (buitenmaten echt, binnenmaten geschat)
+coupling_dia = 45
+coupling_len = 66
+coupling_hub_len = 25
+coupling_jaw_inner_dia = 24
+coupling_leg_width = 10
+coupling_spider_dia = 44
+coupling_spider_hole = 18
+coupling_axial_gap = 1
+coupling_key_depth = 2.3   # diepte van de spiebaan in de naaf
+coupling_gap = 1   # boven het lager en de schouder van de kingpin
+stepper_plate_clearance = 4   # bovenkant koppeling -> bovenkant stappenmotorplaat
+
+# planeetkast PX86 5:1, maten uit het STEP model
+gearbox_size = 86
+gearbox_len = 97
+gearbox_flange_thick = 14   # onderste flens
+gearbox_body_dia = 79
+gearbox_motor_flange = 38   # bovenste vierkante deel
+gearbox_pilot_dia = 73
+gearbox_pilot_len = 3
+gearbox_shaft_dia = 16
+gearbox_shaft_len = 33   # vanaf het flensvlak
+gearbox_hole_dist = 69.6
+
+# NEMA34 motor, lengte van een 34HS59 closed loop (12 Nm), controleren op de echte motor
 motor_size = 86
-motor_len = 150
+motor_len = 172
 stepper_chamfer = 7
-gearbox_shaft_dia = 14
 
 # draadstangen M10 die de stuurkop op het frame klemmen
 rod_below_nut = 5
@@ -181,6 +219,22 @@ rod_above_nut = 45
 # houten afstandsblokken op de achterste wielunits
 spacer_block_width = 140   # langs x
 spacer_block_length = 190   # langs y
+
+# pootjes van de schakelkast (parts/cabinet_leg.scad): strip met 4 zettingen, twee per kast
+cabinet_leg_thick = 4
+cabinet_leg_width = 120   # breedte van de strip, langs de balken; blijft vrij van de bodemplaat (445 mm)
+cabinet_leg_height = 100   # bovenkant balken -> onderkant kast
+cabinet_leg_top_width = 170   # buitenmaat, onder de 178 mm diepe kast zodat de deur vrij draait
+cabinet_leg_foot_length = 115   # buitenkant staander -> einde voet
+cabinet_leg_bend_radius = 4   # binnenradius
+cabinet_leg_k_factor = 0.4   # voor de uitslag, navragen bij het zetbedrijf
+cabinet_leg_foot_slots = 4   # gleufgaten per voet
+cabinet_leg_foot_pitch = grid_step / 2   # om en om op de balkgaten
+cabinet_leg_foot_travel = 50   # ruimte voor de balk: 25 mm naar beide kanten
+cabinet_leg_top_slot_x = 90   # afstand tussen de twee lange sleuven bovenin
+cabinet_leg_top_travel = 85   # twee bouten per sleuf, ergens in deze lengte
+cabinet_leg_top_bolts = (40, 5)   # kastbouten, van hart pootje naar het midden: 247,5 en 282,5
+cabinet_leg_pos_y = chassis_length_min / 2 - bracket_top_hole_dist_y / 2 + grid_step / 4   # 287,5, bouten in balkgat 275 en 325
 
 # GNSS antenne
 gnss_dome_dia = 150
@@ -212,16 +266,18 @@ z_upper_beam_bot = z_lower_beam_top
 z_upper_beam_top = z_upper_beam_bot + beam_profile
 
 # stuurstapel (alleen voorwielen)
-z_hub_flange_top = z_top_plate_top + hub_flange_thick
+z_feet_top = z_top_plate_top + stepper_feet_thick
+z_axle_shoulder = z_top_plate_top + stepper_axle_spigot_length + stepper_axle_length
+z_axle_top = z_axle_shoulder + stepper_axle_stub_length
+z_upper_plate_bot = z_lower_beam_top
+z_upper_plate_top = z_upper_plate_bot + steer_plate_thick
 z_lower_plate_top = z_lower_beam_bot
 z_lower_plate_bot = z_lower_plate_top - steer_plate_thick
-z_lower_bearing_end = z_lower_plate_bot - bearing_total_height
-z_upper_plate_bot = z_upper_beam_top
-z_upper_plate_top = z_upper_plate_bot + steer_plate_thick
+z_lower_bearing_end = z_lower_plate_bot - bearing_total_height   # moet boven z_feet_top blijven
 z_upper_bearing_end = z_upper_plate_top + bearing_total_height
-z_coupling_bot = z_upper_bearing_end + coupling_gap
+z_coupling_bot = max(z_upper_bearing_end, z_axle_shoulder) + coupling_gap
 z_coupling_top = z_coupling_bot + coupling_len
-z_stepper_plate_bot = z_upper_bearing_end + stepper_plate_clearance
-z_stepper_plate_top = z_stepper_plate_bot + steer_plate_thick
+z_stepper_plate_top = z_coupling_top + stepper_plate_clearance
+z_stepper_plate_bot = z_stepper_plate_top - steer_plate_thick
 z_gearbox_top = z_stepper_plate_top + gearbox_len
 z_motor_top = z_gearbox_top + motor_len

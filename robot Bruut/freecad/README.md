@@ -1,8 +1,8 @@
 # Bruut OpenAgbot - FreeCAD model
 
 FreeCAD 1.1 versie van het ontwerp: 2 vaste hubmotorwielen achter, 2 sturende hubmotorwielen voor met elk een
-stappenmotor (NEMA34 + 5:1 planeetkast) erboven. Gebouwd uit de OpenSCAD-bestanden, de foto's in `Design real life/`
-en de stappenmotorplaat `parts/PLOATIE 2.STP`.
+stappenmotor (NEMA34 + 5:1 planeetkast) erboven. Gebouwd uit de OpenSCAD-bestanden, de foto's in `docs/images/`
+en de maten van de gekochte onderdelen (links in `openscad/imports/README.md`).
 
 ![achteraanzicht](previews/1_robot_rear_right.png)
 ![stuurkop](previews/3_front_steering_unit.png)
@@ -25,7 +25,7 @@ Pas maten aan in `agbot_params.py`, nooit in het FCStd-bestand zelf (die onderde
 
 ## Assen
 
-x = rechts, y = rijrichting (voor = +y), z = omhoog, grond = z 0. Wielmiddens op x = ±375, y = ±500, as op z = 215.
+x = rechts, y = rijrichting (voor = +y), z = omhoog, grond = z 0. Wielmiddens op x = ±525, y = ±500, as op z = 215.
 In FreeCAD's "Front"-weergave kijk je dus naar de achterkant van de robot; "Rear" toont de voorkant.
 
 ## Boomstructuur
@@ -34,10 +34,40 @@ In FreeCAD's "Front"-weergave kijk je dus naar de achterkant van de robot; "Rear
 Bruut_OpenAgbot_robot
   chassis_frame                  4 onderste balken (chassis_beam_1), 4 bovenste balken (chassis_beam_2), GNSS-antenne
   wheel_unit_rear_left / right   hubmotorwiel, wielbeugel, houten blok, boutwerk
-  wheel_unit_front_left / right  stuurkop: lagerplaten, 2 flenslagers, stappenmotorplaat, stappenmotor, draadstangen
-    steered_part_front_*         alles dat meedraait met het stuur: wiel, beugel, stuuras, koppeling
+  wheel_unit_front_left / right  stuurkop: 3 platen, 2 flenslagers, planeetkast, stappenmotor, draadstangen
+    steered_part_front_*         alles dat meedraait met het stuur: wiel, beugel, voetplaat, kingpin, koppeling
+  cabinet_left / right           schakelkast VEVOR 60x60x20 op 2 pootjes, deur naar buiten (vevor_door_* draait apart)
   optional_frame_cover_NOT_ON_PHOTOS   main_base_plate, upright_wall, protection_cover (verborgen)
 ```
+
+## Stuurkop
+
+Van boven naar beneden: NEMA34 motor, PX86 planeetkast, motorplaat, klauwkoppeling, bovenste lager, plaat op de
+onderste balken, plaat onder de onderste balken, onderste lager, voetplaat, top plate van de wielbeugel. De drie platen
+zijn allemaal `plate_stepper_motor`; vier draadstangen M10 lopen door de platen en de balken.
+
+De bovenste balken liggen 150 mm links en rechts van het wielhart, met de stuurkop ertussen.
+
+## Schakelkasten
+
+![kasten](previews/7_cabinets.png)
+![pootje](previews/8_cabinet_leg.png)
+![kastbodem](previews/9_cabinet_floor.png)
+![onderkant met bodemplaat los](previews/10_cabinet_underside.png)
+
+Links en rechts staat een VEVOR-kast (`smart-panel/panel/parts/VEVOR IP kast 60x60x20`) in de lengte midden op de
+robot, 100 mm boven de bovenste balken zodat de kabels er van onderen in kunnen. Elke kast staat op twee gelijke pootjes
+(`cabinet_leg`): een strip van 579 x 120 x 4 mm met vier zettingen.
+
+- Voeten: 4 gleufgaten per voet, 25 mm uit elkaar, zodat er altijd twee op de balkgaten (steek 50 mm) vallen.
+  Hart-op-hart van de balken mag 250 tot 350 mm zijn (nu 300). De bouten gaan door de bestaande balkgaten op y = 275 en 325.
+- Bovenkant: twee lange sleuven. In de kastbodem komen 4 gaten van 10,4 mm per pootje, zelf te boren:
+  247,5 en 282,5 mm uit het midden van de kast, 44 en 134 mm van de rug.
+- De losse bodemplaat (445 x 150 mm) valt van onderen in een verdiepte rand. De pootjes blijven er 5 mm naast, zodat
+  de plaat er met de kast op de robot uit kan.
+- Het pootje steekt 47,5 mm buiten de kast uit, daar zit de tweede balkbout.
+
+Deuren openen: `build_agbot.set_cabinet_doors(100, 100)`.
 
 ## Sturen
 
@@ -57,7 +87,7 @@ Binnenwiel scherper dan buitenwiel (Ackermann), zie ook `setup/information/stepp
 
 De robot rijdt 1,2 m rechtuit (0 naar 1 m/s), stuurt naar links, draait 90° en rijdt weer rechtuit tot stilstand.
 Kinematica: fietsmodel op het midden van de achteras. Elk voorwiel krijgt zijn eigen stuurhoek (Ackermann: bij 25°
-middenhoek staat het binnenwiel op 29,5° en het buitenwiel op 21,6°, draaicirkel 2,1 m), alle wielen rollen zonder
+middenhoek staat het binnenwiel op 31,7° en het buitenwiel op 20,5°, draaicirkel 2,1 m), alle wielen rollen zonder
 slip af en de stuurmotoren draaien met 35°/s. Snelheid, hoeken en afstanden staan bovenaan `animate_agbot.py`.
 
 Live afspelen in FreeCAD (het model `Bruut_OpenAgbot` moet open staan, de camera volgt de robot):
@@ -82,14 +112,19 @@ python make_gif.py C:\temp\frames previews\animation_drive_turn.gif 15
 
 **Exact uit OpenSCAD** (volume en afmetingen vergeleken met een OpenSCAD-STL-export: verschil < 0,01 %):
 `bracket_top_plate`, `bracket_side_plate` (gebogen uitvoering), `axle_bracket`, `chassis_beam_1`, `chassis_beam_2`,
-`main_base_plate`, `upright_wall`, `protection_cover`, positie van de wielen en de balken.
-`PLOATIE 2` is parametrisch nagebouwd en heeft hetzelfde volume als het STEP-bestand (131 249,2 mm3).
+`main_base_plate`, `upright_wall`, `protection_cover`, positie van de wielen.
+Ook `plate_stepper_motor`, `plate_feet_stepper_motor` en `stepper_motor_axle` (verschil < 0,1 %, door de afronding van
+de STL).
 
-**Afgeleid uit de foto's, maten geschat (aanpassen in `agbot_params.py`):**
-- stuurkop: draaipuntflens op de top plate (4x M8, 50 x 50), stuuras O25, twee flenslagers (blauw, UCF205-maten) in
-  platen onder en boven het frame, koppeling, 4 draadstangen M10 op het 150 x 100 patroon;
-- stappenmotor + planeetkast (90 x 90 x 85 en 86 x 86 x 150), top van de motor op 1032 mm;
-- `steering_gap` = 55 mm tussen top plate en onderste balken; achter vult een houten blok die ruimte;
+**Maten uit de STEP-modellen, vereenvoudigd nagebouwd:** flenslager UCFL207, planeetkast PX86 (as 16 mm, zonder spie
+getekend) en klauwkoppeling D45 L66 (16 x 20 mm, spiebanen 5 mm; de binnenmaten zijn geschat).
+
+**Afgeleid uit de foto's of geschat (aanpassen in `agbot_params.py`):**
+- `upper_beam_offset_x` = 150 mm, gemeten op `bruut_workshop_front`;
+- `steering_gap` = 55 mm tussen top plate en onderste balken; achter vult een houten blok die ruimte. Het onderste
+  lager blijft daarmee maar 0,6 mm boven de voetplaat;
+- `motor_len` = 172 mm (van een 34HS59), top van de motor op 1061 mm;
+- lengte van de draadstangen;
 - positie van de GNSS-antenne: midden, op de voorste dwarsbalk.
 
 **Vervangers** (de STL's `hubmotor_quinder*.stl` en `tire_4.8_4.00-8.stl` staan niet in de repo): band 430 x 100 met
@@ -101,7 +136,11 @@ daar nog andere banden).
 ## Aandachtspunten
 
 - De optionele frame-onderdelen (uit `chassis_frame_asm.scad`) staan niet op de foto's en botsen met de rechter
-  stuurkop (stappenmotor op x = 375, y = 500). Daarom verborgen.
+  stuurkop (stappenmotor op x = 525, y = 500). Daarom verborgen.
 - In OpenSCAD liggen de onderste balken 2 mm boven de top plate (`bracket_top_z` als plaatmidden). Hier liggen ze
   tegen de plaat of het houten blok.
-- Controle op interferentie: geen overlap tussen de 80 zichtbare onderdelen.
+- De optionele `main_base_plate` heeft zijn gaten op 50 mm van het wielhart. De bovenste balken liggen nu op 150 mm, dus
+  die plaat past zo niet meer op de balken.
+- Spoorbreedte 1050 mm en wielbasis 1000 mm zijn nagemeten op `bruut_workshop_front` (1047 en 995 mm).
+- Controle op interferentie: geen overlap tussen de 126 zichtbare onderdelen, rechtuit en bij stuurhoeken van 35/25 en
+  -35/-25 graden.

@@ -3,7 +3,7 @@ include <../config/parameters.scad>
 module chassis_beam_1() {
     // Bereken de minimale en maximale posities van de gaten
     min_hole_x = (chassis_width_min / 2) - (bracket_top_hole_dist_x / 2);
-    max_hole_x = (chassis_width_max / 2) + (bracket_top_hole_dist_x / 2);
+    max_hole_x = beam_1_hole_max_x;
     
     difference() {
         // Basis kokerbalk

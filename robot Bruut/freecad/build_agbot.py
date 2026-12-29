@@ -1,4 +1,6 @@
+import importlib.util
 import os
+import sys
 
 import FreeCAD as App
 import Part
@@ -10,6 +12,8 @@ import agbot_parts as G
 DOC_NAME = "Bruut_OpenAgbot"
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 SAVE_PATH = os.path.join(FOLDER, "Bruut_OpenAgbot.FCStd")
+CABINET_SCRIPT = os.path.join(FOLDER, "..", "..", "smart-panel", "panel", "parts", "VEVOR IP kast 60x60x20",
+                              "make_vevor_ip_kast.py")
 
 COLOR = {
     "tire": (0.07, 0.07, 0.07),
@@ -23,6 +27,8 @@ COLOR = {
     "beam_upper": (0.11, 0.11, 0.12),
     "bearing": (0.10, 0.27, 0.62),
     "stepper": (0.06, 0.06, 0.07),
+    "aluminium": (0.80, 0.82, 0.84),
+    "spider": (1.00, 0.42, 0.05),
     "wood": (0.74, 0.54, 0.31),
     "white": (0.96, 0.96, 0.95),
     "base_plate": (0.62, 0.63, 0.66),
@@ -69,10 +75,9 @@ def add_shape(doc, parent, name, label, shape, color, pos=None, visible=True, sm
 
 
 def make_shapes():
-    housing, ring = G.flange_bearing_parts()
-    lower_housing = G.moved(G.rotated(housing, 180.0, G.X), z=P.z_lower_plate_bot)
-    lower_ring = G.moved(G.rotated(ring, 180.0, G.X), z=P.z_lower_plate_bot)
-    plate = G.bearing_plate()
+    lower_housing, lower_ring = G.flange_bearing(up=False)
+    upper_housing, upper_ring = G.flange_bearing(up=True)
+    coupling_hubs, coupling_spider = G.coupling()
     return {
         "tire": G.tire(),
         "rim": G.rim(),
@@ -84,17 +89,20 @@ def make_shapes():
         "axle_bracket": {-1: G.axle_bracket(-1), 1: G.axle_bracket(1)},
         "spacer_block": G.spacer_block(),
         "frame_bolts": G.frame_bolts_rear(),
-        "hub_flange": G.hub_flange(),
-        "hub_flange_hardware": G.hub_flange_hardware(),
-        "pivot_shaft": G.pivot_shaft(),
-        "coupling": G.coupling(),
-        "lower_plate": G.moved(plate, z=P.z_lower_plate_bot),
-        "upper_plate": G.moved(plate, z=P.z_upper_plate_bot),
+        "beam_bolts": G.beam_bolts(),
+        "feet_plate": G.plate_feet_stepper_motor(),
+        "feet_hardware": G.feet_hardware(),
+        "kingpin": G.stepper_motor_axle(),
+        "coupling": coupling_hubs,
+        "coupling_spider": coupling_spider,
+        "gearbox_shaft": G.gearbox_shaft(),
+        "upper_plate": G.plate_stepper_motor(P.z_upper_plate_bot),
+        "lower_plate": G.plate_stepper_motor(P.z_lower_plate_bot),
         "lower_bearing": lower_housing,
         "lower_bearing_ring": lower_ring,
-        "upper_bearing": G.moved(housing, z=P.z_upper_plate_top),
-        "upper_bearing_ring": G.moved(ring, z=P.z_upper_plate_top),
-        "stepper_plate": G.stepper_plate(),
+        "upper_bearing": upper_housing,
+        "upper_bearing_ring": upper_ring,
+        "stepper_plate": G.plate_stepper_motor(P.z_stepper_plate_bot),
         "stepper_gearbox": G.stepper_gearbox(),
         "stepper_motor": G.stepper_motor(),
         "steering_hardware": G.steering_hardware(),
@@ -127,26 +135,29 @@ def build_wheel_unit(doc, parent, tag, shapes, steer_deg):
     add(moving, "axle_br_r", "axle_bracket_right", shapes["axle_bracket"][1], "fork")
     hardware = list(shapes["wheel_hardware"])
     if front:
-        hardware += shapes["hub_flange_hardware"]
+        hardware += shapes["feet_hardware"]
     add(moving, "wheel_hw", "wheel_hardware", hardware, "zinc")
 
     if front:
-        add(moving, "hub_flange", "steering_hub_flange", shapes["hub_flange"], "fork")
-        add(moving, "shaft", "steering_shaft", shapes["pivot_shaft"], "axle")
-        add(moving, "coupling", "shaft_coupling", shapes["coupling"], "axle")
-        add(unit, "lower_plate", "bearing_plate_lower", shapes["lower_plate"], "top_plate")
-        add(unit, "upper_plate", "bearing_plate_upper", shapes["upper_plate"], "top_plate")
+        add(moving, "feet_plate", "plate_feet_stepper_motor", shapes["feet_plate"], "fork")
+        add(moving, "shaft", "stepper_motor_axle", shapes["kingpin"], "axle")
+        add(moving, "coupling", "jaw_coupling_hubs", shapes["coupling"], "aluminium")
+        add(moving, "coupling_spider", "jaw_coupling_spider", shapes["coupling_spider"], "spider")
+        add(moving, "gearbox_shaft", "gearbox_shaft", shapes["gearbox_shaft"], "axle")
+        add(unit, "upper_plate", "bearing_plate_upper", shapes["upper_plate"], "fork")
+        add(unit, "lower_plate", "bearing_plate_lower", shapes["lower_plate"], "fork")
         add(unit, "lower_bearing", "flange_bearing_lower", shapes["lower_bearing"], "bearing")
         add(unit, "lower_ring", "flange_bearing_lower_ring", shapes["lower_bearing_ring"], "axle")
         add(unit, "upper_bearing", "flange_bearing_upper", shapes["upper_bearing"], "bearing")
         add(unit, "upper_ring", "flange_bearing_upper_ring", shapes["upper_bearing_ring"], "axle")
-        add(unit, "stepper_plate", "stepper_plate", shapes["stepper_plate"], "zinc")
+        add(unit, "stepper_plate", "plate_stepper_motor", shapes["stepper_plate"], "zinc")
         add(unit, "gearbox", "stepper_gearbox_5to1", shapes["stepper_gearbox"], "stepper")
         add(unit, "motor", "stepper_motor_nema34", shapes["stepper_motor"], "stepper")
         add(unit, "steer_hw", "steering_hardware", shapes["steering_hardware"], "zinc")
     else:
         add(unit, "spacer", "wooden_spacer_block", shapes["spacer_block"], "wood")
         add(unit, "frame_bolts", "frame_bolts", shapes["frame_bolts"], "zinc")
+    add(unit, "beam_bolts", "beam_bolts", shapes["beam_bolts"], "zinc")
     return unit
 
 
@@ -167,7 +178,7 @@ def build_chassis(doc, parent):
                   pos=(0.0, y, z_lower))
     names_x = [("left_outer", -1, -1), ("left_inner", -1, 1), ("right_inner", 1, -1), ("right_outer", 1, 1)]
     for label, s_c, s_o in names_x:
-        x = s_c * P.align_width / 2.0 + s_o * P.bracket_top_hole_dist_x / 2.0
+        x = s_c * P.align_width / 2.0 + s_o * P.upper_beam_offset_x
         add_shape(doc, chassis, "upper_beam_" + label, "chassis_beam_2_" + label, beam_2, COLOR["beam_upper"],
                   pos=(x, 0.0, z_upper))
 
@@ -177,6 +188,50 @@ def build_chassis(doc, parent):
               smooth=True)
     add_shape(doc, chassis, "gnss_mount", "gnss_antenna_mount", G.gnss_mount(), COLOR["zinc"], pos=(0.0, y_gnss, z_gnss))
     return chassis
+
+
+def load_cabinet():
+    sys.dont_write_bytecode = True
+    spec = importlib.util.spec_from_file_location("make_vevor_ip_kast", os.path.normpath(CABINET_SCRIPT))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def build_cabinets(doc, parent):
+    """Links en rechts een schakelkast op twee pootjes, deur naar buiten, in de lengte midden op de robot."""
+    K = load_cabinet()
+    # gaten in de kastbodem: hart van de sleuven in de pootjes, kast met het hart van de bak boven de pootjes
+    mid = K.BODY_D / 2.0
+    holes = [(s * P.cabinet_leg_pos_y + y, mid + sx * P.cabinet_leg_top_slot_x / 2.0, P.m10_bolt_diameter)
+             for s in (-1, 1) for sx in (-1, 1) for y in G.cabinet_leg_top_bolts(s)]
+    parts = K.make_parts(holes)
+    leg = G.cabinet_leg()
+    z = P.ground_to_axle + P.z_upper_beam_top
+    for tag, side, label in (("L", -1, "left"), ("R", 1, "right")):
+        group = new_part(doc, parent, "Cabinet_" + tag, "cabinet_" + label, pos=(side * P.align_width / 2.0, 0.0, z))
+        for s, where in ((1, "front"), (-1, "rear")):
+            pos = (0.0, s * P.cabinet_leg_pos_y, 0.0)
+            name = "cabinet_leg_%s_%s" % (label, where)
+            add_shape(doc, group, name, name, leg, COLOR["zinc"], pos=pos)
+            add_shape(doc, group, name + "_hw", name + "_hardware", G.cabinet_leg_hardware(s, K.SHEET), COLOR["axle"],
+                      pos=pos)
+        # voorkant van de kast (-y) naar buiten draaien
+        box_part = new_part(doc, group, "Vevor_" + tag, "vevor_ip_kast_" + label,
+                            pos=(-side * mid, 0.0, P.cabinet_leg_height), rot_z=side * 90.0)
+        door = new_part(doc, box_part, "Vevor_door_" + tag, "vevor_door_" + label)
+        for key, target in (("body", box_part), ("door", door)):
+            for name, (shape, color) in parts[key].items():
+                add_shape(doc, target, "vevor_%s_%s" % (name, tag), "%s_%s" % (name, label), shape, K.COLORS[color])
+
+
+def set_cabinet_doors(left_deg, right_deg, doc=None):
+    """Kastdeuren openen, 0 = dicht."""
+    doc = doc or App.getDocument(DOC_NAME)
+    K = load_cabinet()
+    for name, angle in (("Vevor_door_L", left_deg), ("Vevor_door_R", right_deg)):
+        doc.getObject(name).Placement = K.door_placement(angle)
+    doc.recompute()
 
 
 def build_optional_frame(doc, parent):
@@ -218,6 +273,7 @@ def build(save_path=SAVE_PATH, steer_left=None, steer_right=None, with_optional_
     build_chassis(doc, robot)
     for tag in ("RL", "RR", "FL", "FR"):
         build_wheel_unit(doc, robot, tag, shapes, steer.get(tag, 0.0))
+    build_cabinets(doc, robot)
     if with_optional_frame:
         build_optional_frame(doc, robot)
 

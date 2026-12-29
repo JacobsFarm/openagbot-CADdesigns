@@ -64,7 +64,7 @@ bush_collar_d = bushing_m10_collar_d(tpl_bush_wall, tpl_bush_collar_w);  // Kraa
 
 // Gatenpatroon volgens het modulaire grid
 hole_min_x = (chassis_width_min / 2) - (bracket_top_hole_dist_x / 2);
-hole_max_x = (chassis_width_max / 2) + (bracket_top_hole_dist_x / 2);
+hole_max_x = beam_1_hole_max_x;
 
 // ==========================================
 // POSITIES VAN DE MODULES

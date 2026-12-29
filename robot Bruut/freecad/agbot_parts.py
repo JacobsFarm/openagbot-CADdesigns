@@ -293,8 +293,7 @@ def tube_beam(length, positions, extra_holes=()):
 
 def chassis_beam_1(extra_holes=()):
     lo = P.chassis_width_min / 2.0 - P.bracket_top_hole_dist_x / 2.0
-    hi = P.chassis_width_max / 2.0 + P.bracket_top_hole_dist_x / 2.0
-    return tube_beam(P.beam_length_1, hole_positions(lo, hi), extra_holes)
+    return tube_beam(P.beam_length_1, hole_positions(lo, P.beam_1_hole_max_x), extra_holes)
 
 
 def chassis_beam_2():
@@ -315,12 +314,28 @@ def spacer_block():
 def frame_bolts_rear():
     items = []
     z_nut = P.z_top_plate_bot - P.m10_nut_m
-    length = P.z_upper_beam_top - (z_nut - P.rear_bolt_nut_clearance)
+    length = P.z_lower_beam_top - (z_nut - P.rear_bolt_nut_clearance)
     bolt10 = bolt_up(P.rod_dia, P.m10_head_af, P.m10_head_k, length)
     nut10 = nut(P.m10_head_af, P.m10_nut_m, P.rod_dia)
     for sx in (-1, 1):
         for sy in (-1, 1):
             x = sx * P.bracket_top_hole_dist_x / 2.0
+            y = sy * P.bracket_top_hole_dist_y / 2.0
+            items.append(moved(bolt10, x, y, P.z_lower_beam_top))
+            items.append(moved(nut10, x, y, z_nut))
+    return items
+
+
+def beam_bolts():
+    # bovenste balk op onderste balk, vier kruispunten per wielunit
+    items = []
+    z_nut = P.z_lower_beam_bot - P.m10_nut_m
+    length = P.z_upper_beam_top - (z_nut - P.rear_bolt_nut_clearance)
+    bolt10 = bolt_up(P.rod_dia, P.m10_head_af, P.m10_head_k, length)
+    nut10 = nut(P.m10_head_af, P.m10_nut_m, P.rod_dia)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x = sx * P.upper_beam_offset_x
             y = sy * P.bracket_top_hole_dist_y / 2.0
             items.append(moved(bolt10, x, y, P.z_upper_beam_top))
             items.append(moved(nut10, x, y, z_nut))
@@ -330,64 +345,83 @@ def frame_bolts_rear():
 # ---------------------------------------------------------------------
 # Stuurconstructie voorwielen
 # ---------------------------------------------------------------------
-def hub_flange():
-    t = P.hub_flange_thick
-    flange = Part.makeCylinder(P.hub_flange_dia / 2.0, t, V(0, 0, P.z_top_plate_top))
-    tools = [cyl(P.m8_bolt_diameter, t + 2, "z", sx * P.bracket_top_hole_distance_centrum_holes / 2.0,
-                 sy * P.bracket_top_hole_distance_centrum_holes / 2.0, P.z_top_plate_top + t / 2.0)
-             for sx in (-1, 1) for sy in (-1, 1)]
-    return flange.cut(tools)
+def plate_feet_stepper_motor():
+    t = P.stepper_feet_thick
+    zc = P.z_top_plate_top + t / 2.0
+    pitch = P.bracket_top_hole_distance_centrum_holes / 2.0
+    tools = [cyl(P.stepper_axle_spigot_dia + P.stepper_feet_axle_clearance, t + 2, "z", cz=zc)]
+    tools += [cyl(P.m8_bolt_diameter, t + 2, "z", sx * pitch, sy * pitch, zc) for sx in (-1, 1) for sy in (-1, 1)]
+    return box(P.stepper_feet_size, P.stepper_feet_size, t, 0, 0, zc).cut(tools)
 
 
-def hub_flange_hardware():
+def feet_hardware():
     items = []
     pitch = P.bracket_top_hole_distance_centrum_holes / 2.0
-    length = P.hub_flange_thick + P.bracket_thick + P.m8_nut_m + P.rear_bolt_nut_clearance
+    length = P.stepper_feet_thick + P.bracket_thick + P.m8_nut_m + P.rear_bolt_nut_clearance
     bolt8 = bolt_up(8.0, P.m8_head_af, P.m8_head_k, length)
     nut8 = nut(P.m8_head_af, P.m8_nut_m, 8.0)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            items.append(moved(bolt8, sx * pitch, sy * pitch, P.z_hub_flange_top))
+            items.append(moved(bolt8, sx * pitch, sy * pitch, P.z_feet_top))
             items.append(moved(nut8, sx * pitch, sy * pitch, P.z_top_plate_bot - P.m8_nut_m))
     return items
 
 
-def pivot_shaft():
-    z_top = P.z_coupling_bot + P.coupling_len / 2.0 - 3.5
-    return Part.makeCylinder(P.shaft_dia / 2.0, z_top - P.z_hub_flange_top, V(0, 0, P.z_hub_flange_top))
+def stepper_motor_axle():
+    r_spigot = P.stepper_axle_spigot_dia / 2.0
+    c = P.stepper_axle_spigot_chamfer
+    z_seat = P.stepper_axle_spigot_length
+    z_stub = z_seat + P.stepper_axle_length
+    axle = fuse_all([
+        Part.makeCone(r_spigot - c, r_spigot, c),
+        Part.makeCylinder(r_spigot, z_seat - c, V(0, 0, c)),
+        Part.makeCylinder(P.stepper_axle_dia / 2.0, P.stepper_axle_length, V(0, 0, z_seat)),
+        Part.makeCylinder(P.stepper_axle_stub_dia / 2.0, P.stepper_axle_stub_length, V(0, 0, z_stub)),
+    ])
+    # gefreesde spiebaan met ronde uiteinden, aan de +x kant
+    w = P.stepper_axle_key_width
+    x0 = P.stepper_axle_stub_dia / 2.0 - P.stepper_axle_key_depth
+    zc = z_stub + P.stepper_axle_stub_length / 2.0
+    dz = (P.stepper_axle_key_length - w) / 2.0
+    slot = [Part.makeBox(20.0, w, 2.0 * dz, V(x0, -w / 2.0, zc - dz))]
+    slot += [Part.makeCylinder(w / 2.0, 20.0, V(x0, 0, zc + s * dz), X) for s in (-1, 1)]
+    return moved(axle.cut(slot), z=P.z_top_plate_top)
 
 
-def flange_bearing_parts():
+def flange_bearing(up):
+    """UCFL207, up=True ligt op de bovenste lagerplaat, up=False hangt onder de onderste."""
     f = P.bearing_flange_thick
-    h = P.bearing_total_height
-    s = P.bearing_flange
-    flange = box(s, s, f, 0, 0, f / 2.0)
-    flange = flange.makeFillet(12.0, vertical_edges(flange))
-    boss = Part.makeCylinder(P.bearing_boss_dia / 2.0, h - f, V(0, 0, f))
-    housing = flange.fuse(boss)
-    tools = [cyl(P.bearing_ring_dia, h + 2, "z", cz=h / 2.0)]
-    tools += [cyl(P.bearing_bolt_hole, f + 2, "z", sx * P.bearing_bolt_pitch / 2.0,
-                  sy * P.bearing_bolt_pitch / 2.0, f / 2.0) for sx in (-1, 1) for sy in (-1, 1)]
+    h = P.bearing_housing_height
+    half = P.bearing_bolt_pitch / 2.0
+    r_mid = P.bearing_width / 2.0
+    r_ear = P.bearing_ear_dia / 2.0
+    # omhullende van het huis en de twee oren
+    sin_a = (r_mid - r_ear) / half
+    cos_a = math.sqrt(1.0 - sin_a ** 2)
+    pts = [V(half + r_ear * sin_a, r_ear * cos_a, 0), V(r_mid * sin_a, r_mid * cos_a, 0),
+           V(-r_mid * sin_a, r_mid * cos_a, 0), V(-half - r_ear * sin_a, r_ear * cos_a, 0),
+           V(-half - r_ear * sin_a, -r_ear * cos_a, 0), V(-r_mid * sin_a, -r_mid * cos_a, 0),
+           V(r_mid * sin_a, -r_mid * cos_a, 0), V(half + r_ear * sin_a, -r_ear * cos_a, 0)]
+    web = Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(V(0, 0, f))
+    ears = [Part.makeCylinder(r_ear, f, V(s * half, 0, 0)) for s in (-1, 1)]
+    housing = fuse_all([Part.makeCylinder(r_mid, h), web] + ears)
+    tools = [cyl(P.bearing_race_dia, 2.0 * h + 2, "z")]
+    tools += [cyl(P.bearing_bolt_hole, f + 2, "z", s * half, 0, f / 2.0) for s in (-1, 1)]
     housing = housing.cut(tools)
-    ring = Part.makeCylinder(P.bearing_ring_dia / 2.0, P.bearing_ring_len, V(0, 0, h / 2.0 - P.bearing_ring_len / 2.0))
-    ring = ring.cut(cyl(P.shaft_dia, P.bearing_ring_len + 2.0, "z", cz=h / 2.0))
-    return housing, ring
+    ring_len = P.bearing_total_height - P.bearing_ring_start
+    ring = Part.makeCylinder(P.bearing_ring_dia / 2.0, ring_len, V(0, 0, P.bearing_ring_start)).fuse(
+        Part.makeCylinder(P.bearing_race_dia / 2.0, P.bearing_race_len, V(0, 0, P.bearing_race_start)))
+    ring = ring.cut(cyl(P.stepper_axle_dia, 4.0 * h, "z"))
+    out = []
+    for part in (housing, ring):
+        if not up:
+            part = rotated(part, 180.0, X)
+        part = rotated(part, P.steer_plate_extra_hole_angle + 90.0)
+        out.append(moved(part, z=P.z_upper_plate_top if up else P.z_lower_plate_bot))
+    return out
 
 
-def bearing_plate():
-    t = P.steer_plate_thick
-    plate = box(P.steer_plate_width, P.steer_plate_length, t, 0, 0, t / 2.0)
-    tools = [cyl(P.bearing_plate_center_hole, t + 2, "z", cz=t / 2.0)]
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            tools.append(cyl(P.bracket_bolt_diameter, t + 2, "z", sx * P.bracket_top_hole_dist_x / 2.0,
-                             sy * P.bracket_top_hole_dist_y / 2.0, t / 2.0))
-            tools.append(cyl(P.bearing_bolt_hole, t + 2, "z", sx * P.bearing_bolt_pitch / 2.0,
-                             sy * P.bearing_bolt_pitch / 2.0, t / 2.0))
-    return plate.cut(tools)
-
-
-def stepper_plate():
+def plate_stepper_motor(z_bot):
     t = P.steer_plate_thick
     zc = t / 2.0
     w = P.steer_plate_slot_width
@@ -410,30 +444,61 @@ def stepper_plate():
         r = P.steer_plate_extra_hole_r
         tools.append(cyl(P.m16_bolt_diameter, t + 2, "z", r * math.cos(math.radians(a)),
                          r * math.sin(math.radians(a)), zc))
-    return moved(rotated(plate.cut(tools), 90.0), z=P.z_stepper_plate_bot)
+    return moved(rotated(plate.cut(tools), 90.0), z=z_bot)
+
+
+def _coupling_legs(width, height):
+    legs = [rotated(Part.makeBox(P.coupling_dia, width, height, V(0, -width / 2.0, -height / 2.0)), 60.0 * i)
+            for i in range(6)]
+    return legs[0].fuse(legs[1:])
 
 
 def coupling():
-    z0 = P.z_coupling_bot
-    hub = (P.coupling_len - 5.0) / 2.0
+    """Klauwkoppeling: (naven, rubberen ster). Zonder klemsleuven en schroeven."""
     d = P.coupling_dia
-    lower = Part.makeCylinder(d / 2.0, hub, V(0, 0, z0)).cut(
-        Part.makeCylinder(P.shaft_dia / 2.0, hub + 2.0, V(0, 0, z0 - 1.0)))
-    spider = Part.makeCylinder(d / 2.0 - 4.0, 5.0, V(0, 0, z0 + hub))
-    upper = Part.makeCylinder(d / 2.0, hub, V(0, 0, z0 + hub + 5.0)).cut(
-        Part.makeCylinder(P.gearbox_shaft_dia / 2.0, hub + 2.0, V(0, 0, z0 + hub + 4.0)))
-    z_shaft = z0 + hub + 6.0
-    out_shaft = Part.makeCylinder(P.gearbox_shaft_dia / 2.0, P.z_stepper_plate_top - z_shaft, V(0, 0, z_shaft))
-    return [lower, spider, upper, out_shaft]
+    gap = P.coupling_len - 2.0 * P.coupling_hub_len
+    axial = P.coupling_axial_gap
+    zc = P.z_coupling_bot + P.coupling_len / 2.0
+
+    def hub(bore, up):
+        body = Part.makeCylinder(d / 2.0, P.coupling_hub_len, V(0, 0, gap / 2.0))
+        ring = Part.makeCylinder(d / 2.0, gap - axial, V(0, 0, -gap / 2.0 + axial)).cut(
+            cyl(P.coupling_jaw_inner_dia, 2.0 * gap, "z"))
+        jaws = ring.cut(_coupling_legs(P.coupling_leg_width, 2.0 * gap)).Solids
+        # klauwen op 30, 150 en 270 graden; na omkeren van de andere naaf vullen die de overige plaatsen
+        mine = [j for j in jaws if round(math.degrees(math.atan2(j.CenterOfMass.y, j.CenterOfMass.x)) % 360 - 30) % 120 == 0]
+        body = fuse_all([body] + mine)
+        key = Part.makeBox(bore / 2.0 + P.coupling_key_depth, P.stepper_axle_key_width, P.coupling_len,
+                           V(0, -P.stepper_axle_key_width / 2.0, 0))
+        body = body.cut([cyl(bore, 2.0 * P.coupling_len, "z"), key])
+        return body if up else rotated(body, 180.0, X)
+
+    h = gap - 2.0 * axial
+    spider = cyl(P.coupling_jaw_inner_dia - 0.2, h).fuse(_coupling_legs(P.coupling_leg_width - 0.1, h))
+    spider = spider.common(cyl(P.coupling_spider_dia, h)).cut(cyl(P.coupling_spider_hole, h + 2.0))
+    hubs = [hub(P.gearbox_shaft_dia, True), hub(P.stepper_axle_stub_dia, False)]
+    return [moved(part, z=zc) for part in hubs], moved(spider, z=zc)
+
+
+def gearbox_shaft():
+    return Part.makeCylinder(P.gearbox_shaft_dia / 2.0, P.gearbox_shaft_len,
+                             V(0, 0, P.z_stepper_plate_top - P.gearbox_shaft_len))
 
 
 def stepper_gearbox():
     g = P.gearbox_size
-    body = box(g, g, P.gearbox_len, 0, 0, P.gearbox_len / 2.0)
-    body = body.makeChamfer(P.stepper_chamfer, vertical_edges(body))
-    boss = Part.makeCylinder(P.gearbox_pilot_dia / 2.0, P.steer_plate_thick, V(0, 0, -P.steer_plate_thick))
-    boss = boss.cut(cyl(P.gearbox_shaft_dia, P.steer_plate_thick + 2.0, "z", cz=-P.steer_plate_thick / 2.0))
-    return moved(body.fuse(boss), z=P.z_stepper_plate_top)
+    f = P.gearbox_flange_thick
+    m = P.gearbox_motor_flange
+    lower = box(g, g, f, 0, 0, f / 2.0)
+    lower = lower.makeFillet(5.0, vertical_edges(lower))
+    upper = box(g, g, m, 0, 0, P.gearbox_len - m / 2.0)
+    upper = upper.makeFillet(5.0, vertical_edges(upper))
+    body = Part.makeCylinder(P.gearbox_body_dia / 2.0, P.gearbox_len - f - m, V(0, 0, f))
+    pilot = Part.makeCylinder(P.gearbox_pilot_dia / 2.0, P.gearbox_pilot_len, V(0, 0, -P.gearbox_pilot_len))
+    tools = [cyl(P.gearbox_shaft_dia, 2.0 * P.gearbox_pilot_len + 10.0, "z")]
+    hole = P.gearbox_hole_dist / 2.0
+    tools += [cyl(P.m6_bolt_diameter, f + 2.0, "z", sx * hole, sy * hole, f / 2.0) for sx in (-1, 1) for sy in (-1, 1)]
+    return moved(fuse_all([lower, body, upper, pilot]).cut(tools), z=P.z_stepper_plate_top)
 
 
 def stepper_motor():
@@ -445,10 +510,16 @@ def stepper_motor():
 
 def steering_hardware():
     items = []
+    # M10 draadstangen door beide lagerplaten, de onderste balken en de motorplaat
     nut10 = nut(P.m10_head_af, P.m10_nut_m, P.rod_dia)
     z_bot = P.z_lower_plate_bot - P.m10_nut_m - P.rod_below_nut
     z_top = P.z_stepper_plate_top + P.m10_nut_m + P.rod_above_nut
     rod = Part.makeCylinder(P.rod_dia / 2.0, z_top - z_bot, V(0, 0, z_bot))
+    # M6 bouten van de planeetkast
+    f6 = P.gearbox_flange_thick
+    bolt6 = bolt_up(6.0, P.m6_head_af, P.m6_head_k, f6 + P.steer_plate_thick + P.m6_nut_m + P.rear_bolt_nut_clearance)
+    nut6 = nut(P.m6_head_af, P.m6_nut_m, 6.0)
+    hole = P.gearbox_hole_dist / 2.0
     for sx in (-1, 1):
         for sy in (-1, 1):
             x = sx * P.bracket_top_hole_dist_x / 2.0
@@ -457,17 +528,95 @@ def steering_hardware():
             for z in (P.z_lower_plate_bot - P.m10_nut_m, P.z_upper_plate_top, P.z_stepper_plate_bot - P.m10_nut_m,
                       P.z_stepper_plate_top):
                 items.append(moved(nut10, x, y, z))
-    pitch = P.bearing_bolt_pitch / 2.0
+            items.append(moved(bolt6, sx * hole, sy * hole, P.z_stepper_plate_top + f6))
+            items.append(moved(nut6, sx * hole, sy * hole, P.z_stepper_plate_bot - P.m6_nut_m))
+    # M14 bouten van de lagers, koppen aan de lagerkant, moeren tussen de onderste balken
     f = P.bearing_flange_thick
-    upper_bolt = bolt_up(P.rod_dia, P.m10_head_af, P.m10_head_k, f + P.steer_plate_thick)
-    lower_bolt = bolt_up(P.rod_dia, P.m10_head_af, P.m10_head_k, f + P.steer_plate_thick + P.m10_nut_m + P.rear_bolt_nut_clearance)
+    length = f + P.steer_plate_thick + P.m14_nut_m + P.rear_bolt_nut_clearance
+    bolt14 = bolt_up(14.0, P.m14_head_af, P.m14_head_k, length)
+    nut14 = nut(P.m14_head_af, P.m14_nut_m, 14.0)
+    for a in (P.steer_plate_extra_hole_angle + 90.0, P.steer_plate_extra_hole_angle + 270.0):
+        x = P.bearing_bolt_pitch / 2.0 * math.cos(math.radians(a))
+        y = P.bearing_bolt_pitch / 2.0 * math.sin(math.radians(a))
+        items.append(moved(bolt14, x, y, P.z_upper_plate_top + f))
+        items.append(moved(nut14, x, y, P.z_upper_plate_bot - P.m14_nut_m))
+        items.append(moved(rotated(bolt14, 180.0, X), x, y, P.z_lower_plate_bot - f))
+        items.append(moved(nut14, x, y, P.z_lower_plate_top))
+    return items
+
+
+# ---------------------------------------------------------------------
+# Pootje van de schakelkast (oorsprong = midden, z 0 = bovenkant van de balken)
+# ---------------------------------------------------------------------
+def _slot(width, travel, h, axis, x, y, z):
+    ends = [(x + s * travel / 2.0, y) if axis == "x" else (x, y + s * travel / 2.0) for s in (-1, 1)]
+    size = (travel, width) if axis == "x" else (width, travel)
+    return fuse_all([box(size[0], size[1], h, x, y, z)] + [cyl(width, h, "z", ex, ey, z) for ex, ey in ends])
+
+
+def cabinet_leg_foot_rows():
+    n = P.cabinet_leg_foot_slots
+    return [(i - (n - 1) / 2.0) * P.cabinet_leg_foot_pitch for i in range(n)]
+
+
+def cabinet_leg():
+    t = P.cabinet_leg_thick
+    r = P.cabinet_leg_bend_radius
+    h = P.cabinet_leg_height
+    x_up = P.cabinet_leg_top_width / 2.0   # buitenkant staander
+    x_end = x_up + P.cabinet_leg_foot_length
+    c = math.cos(math.radians(45.0))
+
+    def arc(cx, cz, rad, sx, sz, end):
+        return "A", (cx + sx * rad * c, cz + sz * rad * c), end
+
+    right = [
+        ("L", (x_end, 0)), ("L", (x_end, t)), ("L", (x_up + r, t)),
+        arc(x_up + r, t + r, r, -1, -1, (x_up, t + r)),
+        ("L", (x_up, h - t - r)),
+        arc(x_up - t - r, h - t - r, r + t, 1, 1, (x_up - t - r, h)),
+        ("L", (0, h)), ("L", (0, h - t)), ("L", (x_up - t - r, h - t)),
+        arc(x_up - t - r, h - t - r, r, 1, 1, (x_up - t, h - t - r)),
+        ("L", (x_up - t, t + r)),
+        arc(x_up + r, t + r, r + t, -1, -1, (x_up + r, 0)),
+    ]
+    half = profile_face((x_up + r, 0), right, plane="xz").extrude(V(0, P.cabinet_leg_width, 0))
+    half = moved(half, y=-P.cabinet_leg_width / 2.0)
+    leg = fuse_all([half, rotated(half, 180.0)])
+    d = P.m10_bolt_diameter
+    tools = [_slot(d, P.cabinet_leg_foot_travel, 3 * t, "x", s * P.upper_beam_offset_x, y, t / 2.0)
+             for s in (-1, 1) for y in cabinet_leg_foot_rows()]
+    tools += [_slot(d, P.cabinet_leg_top_travel, 3 * t, "y", sx * P.cabinet_leg_top_slot_x / 2.0, 0.0,
+                    h - t / 2.0) for sx in (-1, 1)]
+    return leg.cut(tools)
+
+
+def cabinet_leg_top_bolts(side_y):
+    """Bouten door de kastbodem, naast de losse bodemplaat van de kast."""
+    return [-side_y * offset for offset in P.cabinet_leg_top_bolts]
+
+
+def cabinet_leg_hardware(side_y, floor_thick):
+    """Bouten door de twee bestaande balkgaten (side_y = -1 of 1: kant van de buitenste rij) en door de kastbodem."""
+    items = []
+    t = P.cabinet_leg_thick
+    od, tw = 20.0, 2.0   # sluitring M10
+    ring = washer(od, tw, P.rod_dia)
+    nut10 = nut(P.m10_head_af, P.m10_nut_m, P.rod_dia)
+    beam_bolt = bolt_up(P.rod_dia, P.m10_head_af, P.m10_head_k,
+                        tw + t + P.beam_profile + P.m10_nut_m + P.rear_bolt_nut_clearance)
     for sx in (-1, 1):
-        for sy in (-1, 1):
-            x = sx * pitch
-            y = sy * pitch
-            items.append(moved(upper_bolt, x, y, P.z_upper_plate_top + f))
-            items.append(moved(lower_bolt, x, y, P.z_lower_plate_top))
-            items.append(moved(nut10, x, y, P.z_lower_plate_bot - f - P.m10_nut_m))
+        for y in (-side_y * P.grid_step / 4.0, side_y * P.grid_step * 3.0 / 4.0):   # balkgat 275 en 325
+            x = sx * P.upper_beam_offset_x
+            items += [moved(ring, x, y, t), moved(beam_bolt, x, y, t + tw), moved(nut10, x, y, -P.beam_profile - P.m10_nut_m)]
+    h = P.cabinet_leg_height
+    top_bolt = bolt_up(P.rod_dia, P.m10_head_af, P.m10_head_k,
+                       2 * tw + floor_thick + t + P.m10_nut_m + P.rear_bolt_nut_clearance)
+    for sx in (-1, 1):
+        for y in cabinet_leg_top_bolts(side_y):
+            x = sx * P.cabinet_leg_top_slot_x / 2.0
+            items += [moved(ring, x, y, h + floor_thick), moved(top_bolt, x, y, h + floor_thick + tw),
+                      moved(ring, x, y, h - t - tw), moved(nut10, x, y, h - t - tw - P.m10_nut_m)]
     return items
 
 

@@ -1,5 +1,5 @@
 // Global Chassis Dimensions
-chassis_width = 750; //kies een veelvoud van 50  
+chassis_width = 1050; //kies een veelvoud van 50  
 chassis_length = 1000; //kies een veelvoud van 50
 
 // --- Modulair Gatenpatroon (Grid) ---
@@ -16,7 +16,7 @@ m6_bolt_diameter = 6.4; //dikte van de gaten van m6 bout
 // --- Bereiken (Ranges) voor de Robot Afmetingen ---
 // Bereik voor de BREEDTE 
 chassis_width_min = 350;
-chassis_width_max = 850;
+chassis_width_max = 1050;
 
 // Bereik voor de LENGTE 
 chassis_length_min = 700;
@@ -29,8 +29,10 @@ base_length_max = 1300;
 // Beam Profile (Purchased Part)
 beam_profile = 40;
 beam_thickness = 2;    
-beam_length_1 = 1000;
-beam_length_2 = 1300;
+beam_length_1 = 1500;   // onderste balken, dwars
+beam_length_2 = 1300;   // bovenste balken, in de lengte
+upper_beam_offset_x = 150;   // hart wiel -> hart bovenste balk (stuurkop zit ertussen)
+beam_1_hole_max_x = chassis_width_max / 2 + upper_beam_offset_x + grid_step;   // buitenste gat onderste balk
 
 // Upright & Cover
 base_plate_length = 1300;
@@ -128,6 +130,22 @@ stepper_axle_key_length      = 16;     // total length with the round ends, cent
 stepper_feet_size            = 100;    // square plate
 stepper_feet_thick           = 5;
 stepper_feet_axle_clearance  = 0.1;    // on the diameter, centre hole = stepper_axle_spigot_dia + clearance
+
+// --- Cabinet leg (parts/cabinet_leg.scad) ---
+// One strip with 4 bends, two per VEVOR 60 x 60 x 20 cabinet: feet on the two upper beams, cabinet bolted on top
+cabinet_leg_thick          = 4;
+cabinet_leg_width          = 120;    // width of the strip, along the beams; stays clear of the 445 mm floor plate
+cabinet_leg_height         = 100;    // top of the beams -> underside of the cabinet
+cabinet_leg_top_width      = 170;    // outside, under the 178 mm deep body so the door swings free
+cabinet_leg_foot_length    = 115;    // outside of the upright -> end of the foot
+cabinet_leg_bend_radius    = 4;      // inside radius
+cabinet_leg_k_factor       = 0.4;    // for the flat length, check with the bending shop
+cabinet_leg_foot_slots     = 4;      // slots per foot
+cabinet_leg_foot_pitch     = grid_step / 2; // every second slot lines up with the beam holes
+cabinet_leg_foot_travel    = 50;     // room for the beam: 25 mm to both sides of upper_beam_offset_x
+cabinet_leg_top_slot_x     = 90;     // distance between the two long slots in the top, across the cabinet
+cabinet_leg_top_travel     = 85;     // two bolts per slot, anywhere along this length
+cabinet_leg_pos_y          = chassis_length_min / 2 - bracket_top_hole_dist_y / 2 + grid_step / 4; // 287.5, bolts in beam holes 275 and 325
 
 // --- Caster Wheel Parameters ---
 bracket_width            = 80;  

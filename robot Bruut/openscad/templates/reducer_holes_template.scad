@@ -119,7 +119,7 @@ plaat_y_maat = grote_plaat_auto_y
     : grote_plaat_y;
 
 grid_min_x = (chassis_width_min / 2) - (bracket_top_hole_dist_x / 2);
-grid_max_x = (chassis_width_max / 2) + (bracket_top_hole_dist_x / 2);
+grid_max_x = beam_1_hole_max_x;
 
 grid_xs = [for (x = [grid_min_x : grid_step : grid_max_x]) each [x, -x]];
 

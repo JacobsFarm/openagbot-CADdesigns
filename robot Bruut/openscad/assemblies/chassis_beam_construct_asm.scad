@@ -38,7 +38,7 @@ module chassis_beam_construct_asm(
     // 3. Plaats de 4 bovenste balken (Lengterichting / Y-as)
     if (toon_bovenste_balken) {
         for (x_center = [-chassis_width/2, chassis_width/2]) {
-            for (x_offset = [-bracket_top_hole_dist_x/2, bracket_top_hole_dist_x/2]) {
+            for (x_offset = [-upper_beam_offset_x, upper_beam_offset_x]) {
                 translate([x_center + x_offset, 0, z_top_beams])
                     rotate([0, 0, 90])
                     color("dimgray")

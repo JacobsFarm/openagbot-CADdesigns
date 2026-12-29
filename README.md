@@ -73,7 +73,7 @@ Volume 2 of the design: a redesign with better alignment and a stronger, more re
 <img width="670" height="468" alt="OpenSCAD view 2" src="https://github.com/user-attachments/assets/33a8f737-128c-4be1-aaf7-83f6ffd132c4" />
 
 All dimensions come from `config/parameters.scad`, in a 50 mm grid. Chassis width and length are adjustable within
-set ranges (350-850 mm wide, 700-1100 mm long). Parts feed assemblies and assemblies feed the main assemblies. Open
+set ranges (350-1050 mm wide, 700-1100 mm long). Parts feed assemblies and assemblies feed the main assemblies. Open
 `main_assembly_2wd.scad` or `main_assembly_4wd.scad` to see the robot.
 
 The chassis is a hole-grid frame of box beams, so track width and wheelbase are set by bolting the beams into a
