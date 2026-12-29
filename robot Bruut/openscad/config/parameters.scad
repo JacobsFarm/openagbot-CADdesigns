@@ -111,14 +111,17 @@ steer_plate_extra_hole_r     = 65;     // two M16 holes (m16_bolt_diameter), dia
 steer_plate_extra_hole_angle = 120;    // degrees; second hole at +180
 
 // --- Stepper motor axle (kingpin, parts/stepper_motor_axle.scad) ---
-// Turned from round 35 steel: weld spigot at the bottom, 35 mm bearing seat, 16 mm stub on top
+// Turned from round 35 steel: weld spigot at the bottom, 35 mm bearing seat, 20 mm stub with keyway on top
 stepper_axle_dia             = 35;     // bearing seat, UCFL207 bore
 stepper_axle_length          = 152;    // length of the 35 mm part
 stepper_axle_spigot_dia      = 20;     // drops into the centre hole of the feet plate
 stepper_axle_spigot_length   = 5;      // equal to stepper_feet_thick, flush with the underside
 stepper_axle_spigot_chamfer  = 3;      // 45 degrees, room for the weld
-stepper_axle_stub_dia        = 16;     // same as the PX86 gearbox output shaft
+stepper_axle_stub_dia        = 20;     // 16 x 20 jaw coupling D45 L66: 16 mm on the PX86 shaft, 20 mm here
 stepper_axle_stub_length     = 20;
+stepper_axle_key_width       = 5;      // keyway for a 5 x 5 key, same key as the PX86 shaft
+stepper_axle_key_depth       = 3;      // depth in the shaft, measured from the outside
+stepper_axle_key_length      = 16;     // total length with the round ends, centred on the stub
 
 // --- Plate feet stepper motor (parts/plate_feet_stepper_motor.scad) ---
 // Bolts on the 4 centre holes of the bracket top plate: m8_bolt_diameter, bracket_top_hole_distance_centrum_holes

@@ -37,7 +37,7 @@ the main assemblies, which are the root entry points.
 | `parts/upright_wall.scad` | Vertical side walls including structural reinforcements (hulls). |
 | `parts/protection_cover.scad` | Outer protective shell that covers the electronics and mechanical parts. |
 | `parts/plate_stepper_motor.scad` | Plate that carries the NEMA34 + PX86 gearbox above a steered front wheel (laser-cut). |
-| `parts/stepper_motor_axle.scad` | Kingpin: 35 mm steering shaft in the UCFL207 bearings, with weld spigot and 16 mm stub (turned). |
+| `parts/stepper_motor_axle.scad` | Kingpin: 35 mm steering shaft in the UCFL207 bearings, with weld spigot and 20 mm stub with 5 mm keyway (turned). |
 | `parts/plate_feet_stepper_motor.scad` | Foot of the kingpin, bolts on the 4 centre holes of the bracket top plate (laser-cut). |
 | `assemblies/wheel_unit_asm.scad` | Hub motor with the top and side plates of the mounting bracket. |
 | `assemblies/chassis_frame_asm.scad` | Beams, base plate and covers as the main structural frame. |
