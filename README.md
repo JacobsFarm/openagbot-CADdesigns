@@ -100,6 +100,13 @@ NEMA34 stepper motor on a 5:1 planetary gearbox above it.
 
 <img src="docs/images/bruut_freecad_rear_right.webp" alt="FreeCAD model of Bruut" width="49%"> <img src="docs/images/bruut_freecad_steering_unit.webp" alt="Steering head with stepper motor" width="49%">
 
+<img src="docs/images/bruut_freecad_front_left.webp" alt="Bruut with both electronics cabinets, seen from the front left" width="49%"> <img src="docs/images/bruut_freecad_side.webp" alt="Side view of Bruut with the lettering on the cabinet door" width="49%">
+
+Two 600 x 600 x 200 mm IP cabinets stand on bent sheet metal legs on the upper beams. Both uprights of each leg have
+a honeycomb of holes to tie down cables with cable ties.
+
+<img src="docs/images/bruut_freecad_cabinet_leg.webp" alt="Cabinet leg with honeycomb holes for cable ties" width="49%"> <img src="robot%20Bruut/freecad/previews/animation_drive_turn.gif" alt="Animation of Bruut driving and turning" width="49%">
+
 Each front wheel turns on its own steering shaft (flange bearings above and below the frame). The scripts can also steer the model with Ackermann angles and render an animation of the robot driving and turning
 (`previews/animation_drive_turn.gif`). Open `run_in_freecad.py` in FreeCAD and run it (F6) to rebuild the model.
 
@@ -108,7 +115,7 @@ Details, assumptions and what is estimated from photos: [robot Bruut/freecad/REA
 
 ## Robot Ekko
 
-<img src="docs/images/ekko_freecad_rear_right.webp" alt="FreeCAD model of the larger Ekko" width="60%">
+<img src="docs/images/ekko_freecad_rear_right.webp" alt="FreeCAD model of the larger Ekko" width="49%"> <img src="docs/images/ekko_freecad_cabinets.webp" alt="Ekko with both cabinet doors open" width="49%">
 
 Ekko is the larger variant of Bruut: the same frame concept and software with 16" hub motors (200/70R16 tyres),
 60 mm box beams, the same 1050 mm track as Bruut and a 1400 mm wheelbase. The FreeCAD model is in
