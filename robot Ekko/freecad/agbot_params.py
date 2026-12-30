@@ -246,6 +246,10 @@ cabinet_leg_foot_travel = 50   # ruimte voor de balk: 25 mm naar beide kanten
 cabinet_leg_top_slot_x = 90   # afstand tussen de twee lange sleuven bovenin
 cabinet_leg_top_travel = 85   # twee bouten per sleuf, ergens in deze lengte
 cabinet_leg_top_bolts = (40, 5)   # kastbouten, van hart pootje naar het midden: 247,5 en 282,5
+cabinet_leg_hex_size = 9   # zeskant over de platte kanten, past een tie-rip tot ongeveer 7 mm
+cabinet_leg_hex_web = 10   # brug tussen twee gaten, hier gaat de tie-rip omheen
+cabinet_leg_hex_rows = 4   # rijen boven elkaar in elke staander
+cabinet_leg_hex_cols = 4   # gaten per rij
 cabinet_leg_pos_y = 287.5   # EKKO: zelfde plek als bij Bruut
 
 # GNSS antennes: ArduSimple Budget Survey Tripleband (AS-ANT3B-BUDSUR), 390 g, schroefdraad 5/8"-11 TPI

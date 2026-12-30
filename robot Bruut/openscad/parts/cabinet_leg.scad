@@ -43,6 +43,18 @@ module leg_top_slots() {
             leg_slot(cabinet_leg_top_travel, false);
 }
 
+// Honingraat in de staanders voor tie-rips: erin door het ene gat, terug door het gat ernaast.
+// Geeft per gat [langs y, hoogte t.o.v. het midden van de staander].
+function leg_hex_positions() = [
+    for (r = [0 : cabinet_leg_hex_rows - 1], i = [0 : cabinet_leg_hex_cols - 1])
+        [(i - (cabinet_leg_hex_cols - 1) / 2 + (r % 2 - 0.5) / 2) * (cabinet_leg_hex_size + cabinet_leg_hex_web),
+         (r - (cabinet_leg_hex_rows - 1) / 2) * (cabinet_leg_hex_size + cabinet_leg_hex_web) * sin(60)]
+];
+
+module leg_hex_2d() {
+    circle(d = cabinet_leg_hex_size / cos(30), $fn = 6);
+}
+
 module leg_bend_2d(quadrant) {
     intersection() {
         difference() {
@@ -73,6 +85,9 @@ module cabinet_leg() {
             }
         linear_extrude(h, center = true) leg_foot_slots(upper_beam_offset_x);
         translate([0, 0, cabinet_leg_height]) linear_extrude(h, center = true) leg_top_slots();
+        for (sx = [-1, 1], p = leg_hex_positions())
+            translate([sx * (leg_x_up - cabinet_leg_thick / 2), p[0], cabinet_leg_height / 2 + p[1]])
+                rotate([0, 90, 0]) linear_extrude(h, center = true) leg_hex_2d();
     }
 }
 
@@ -82,5 +97,8 @@ module cabinet_leg_flat() {
         square([leg_flat_length, cabinet_leg_width], center = true);
         leg_foot_slots(leg_foot_start + upper_beam_offset_x - leg_x_up - cabinet_leg_bend_radius);
         leg_top_slots();
+        for (sx = [-1, 1], p = leg_hex_positions())
+            translate([sx * (leg_top_flat / 2 + leg_allowance + leg_side_flat / 2 - p[1]), p[0]])
+                leg_hex_2d();
     }
 }

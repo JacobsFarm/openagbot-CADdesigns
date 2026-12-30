@@ -710,6 +710,18 @@ def cabinet_leg():
              for s in (-1, 1) for y in cabinet_leg_foot_rows()]
     tools += [_slot(d, P.cabinet_leg_top_travel, 3 * t, "y", sx * P.cabinet_leg_top_slot_x / 2.0, 0.0,
                     h - t / 2.0) for sx in (-1, 1)]
+    # honingraat in de staanders voor tie-rips
+    pitch = P.cabinet_leg_hex_size + P.cabinet_leg_hex_web
+    rad = P.cabinet_leg_hex_size / math.sqrt(3.0)
+    for r in range(P.cabinet_leg_hex_rows):
+        n = P.cabinet_leg_hex_cols
+        z = h / 2.0 + (r - (P.cabinet_leg_hex_rows - 1) / 2.0) * pitch * math.sin(math.radians(60.0))
+        for i in range(n):
+            y = (i - (n - 1) / 2.0 + (r % 2 - 0.5) / 2.0) * pitch   # rijen om en om een halve steek
+            pts = [V(x_up - 2.0 * t, y + rad * math.sin(math.radians(a)), z + rad * math.cos(math.radians(a)))
+                   for a in range(0, 361, 60)]
+            hex_tool = Part.Face(Part.makePolygon(pts)).extrude(V(3.0 * t, 0, 0))
+            tools += [hex_tool, moved(hex_tool, x=-(2.0 * x_up - t))]
     return leg.cut(tools)
 
 

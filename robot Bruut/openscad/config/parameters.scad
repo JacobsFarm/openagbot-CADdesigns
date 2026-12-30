@@ -145,6 +145,10 @@ cabinet_leg_foot_pitch     = grid_step / 2; // every second slot lines up with t
 cabinet_leg_foot_travel    = 50;     // room for the beam: 25 mm to both sides of upper_beam_offset_x
 cabinet_leg_top_slot_x     = 90;     // distance between the two long slots in the top, across the cabinet
 cabinet_leg_top_travel     = 85;     // two bolts per slot, anywhere along this length
+cabinet_leg_hex_size = 9;   // zeskant over de platte kanten, past een tie-rip tot ongeveer 7 mm
+cabinet_leg_hex_web = 10;   // brug tussen twee gaten, hier gaat de tie-rip omheen
+cabinet_leg_hex_rows = 4;   // rijen boven elkaar in elke staander
+cabinet_leg_hex_cols = 4;   // gaten per rij
 cabinet_leg_pos_y          = chassis_length_min / 2 - bracket_top_hole_dist_y / 2 + grid_step / 4; // 287.5, bolts in beam holes 275 and 325
 
 // --- Caster Wheel Parameters ---
