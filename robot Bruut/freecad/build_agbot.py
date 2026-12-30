@@ -8,6 +8,7 @@ from FreeCAD import Vector as V
 
 import agbot_params as P
 import agbot_parts as G
+import agbot_stickers as S
 
 DOC_NAME = "Bruut_OpenAgbot"
 FOLDER = os.path.dirname(os.path.abspath(__file__))
@@ -106,6 +107,8 @@ def make_shapes():
         "stepper_gearbox": G.stepper_gearbox(),
         "stepper_motor": G.stepper_motor(),
         "steering_hardware": G.steering_hardware(),
+        "induction_plate": G.induction_sensor_plate(),
+        "induction": G.induction_sensor(),
     }
 
 
@@ -154,11 +157,36 @@ def build_wheel_unit(doc, parent, tag, shapes, steer_deg):
         add(unit, "gearbox", "stepper_gearbox_5to1", shapes["stepper_gearbox"], "stepper")
         add(unit, "motor", "stepper_motor_nema34", shapes["stepper_motor"], "stepper")
         add(unit, "steer_hw", "steering_hardware", shapes["steering_hardware"], "zinc")
+        add(unit, "induction_plate", "induction_sensor_plate", shapes["induction_plate"], "fork")
+        body, head, nuts, cable = shapes["induction"]
+        add(unit, "induction_body", "induction_sensor_LJ8A3", body, "aluminium")
+        add(unit, "induction_head", "induction_sensor_head", head, "spider")
+        add(unit, "induction_nuts", "induction_sensor_nuts", nuts, "zinc")
+        add(unit, "induction_cable", "induction_sensor_cable", cable, "stepper")
     else:
         add(unit, "spacer", "wooden_spacer_block", shapes["spacer_block"], "wood")
         add(unit, "frame_bolts", "frame_bolts", shapes["frame_bolts"], "zinc")
     add(unit, "beam_bolts", "beam_bolts", shapes["beam_bolts"], "zinc")
     return unit
+
+
+def build_antennas(doc, parent):
+    """Twee antennes op de linker uiteinden van de voorste en achterste dwarsbalk: achter = master (GPS1), voor = slave (GPS2)."""
+    dome, base, rest = G.gnss_antenna()
+    adapter = G.gnss_adapter()
+    hardware = G.gnss_hardware()
+    spacer = G.gnss_spacer()
+    z = P.ground_to_axle + P.z_lower_beam_top + P.gnss_spacer
+    for tag, s, label in (("rear", -1, "rear_master_GPS1"), ("front", 1, "front_slave_GPS2")):
+        group = new_part(doc, parent, "Antenna_" + tag, "gnss_antenna_" + label, pos=(P.gnss_x, s * P.gnss_y, z))
+        for name, shape, color in (("dome", dome, "white"), ("base", base, "hub"), ("insert", rest, "aluminium"),
+                                   ("bolt_5_8_11UNC_welded_M10x100", adapter, "zinc"),
+                                   ("washer_nut_M10", hardware, "zinc"),
+                                   ("spacer_tube_40x40", spacer, "beam_lower")):
+            obj = add_shape(doc, group, "gnss_%s_%s" % (name, tag), "gnss_%s_%s" % (name, tag), shape, COLOR[color],
+                            smooth=color == "white")
+            if name in ("dome", "base", "insert"):   # TNC-connector (+x) langs de balk naar het midden draaien
+                obj.Placement = App.Placement(V(0, 0, 0), App.Rotation(V(0, 0, 1), -s * 90.0)).multiply(obj.Placement)
 
 
 def build_chassis(doc, parent):
@@ -167,14 +195,12 @@ def build_chassis(doc, parent):
     z_upper = P.ground_to_axle + P.z_upper_beam_bot + P.beam_profile / 2.0
 
     beam_1 = G.chassis_beam_1()
-    beam_1_gnss = G.chassis_beam_1([(0.0, P.m8_bolt_diameter)])
     beam_2 = G.chassis_beam_2()
 
     names_y = [("front_outer", 1, 1), ("front_inner", 1, -1), ("rear_inner", -1, 1), ("rear_outer", -1, -1)]
     for label, s_c, s_o in names_y:
         y = s_c * P.align_length / 2.0 + s_o * P.bracket_top_hole_dist_y / 2.0
-        shape = beam_1_gnss if label == "front_outer" else beam_1
-        add_shape(doc, chassis, "lower_beam_" + label, "chassis_beam_1_" + label, shape, COLOR["beam_lower"],
+        add_shape(doc, chassis, "lower_beam_" + label, "chassis_beam_1_" + label, beam_1, COLOR["beam_lower"],
                   pos=(0.0, y, z_lower))
     names_x = [("left_outer", -1, -1), ("left_inner", -1, 1), ("right_inner", 1, -1), ("right_outer", 1, 1)]
     for label, s_c, s_o in names_x:
@@ -182,11 +208,7 @@ def build_chassis(doc, parent):
         add_shape(doc, chassis, "upper_beam_" + label, "chassis_beam_2_" + label, beam_2, COLOR["beam_upper"],
                   pos=(x, 0.0, z_upper))
 
-    y_gnss = P.align_length / 2.0 + P.bracket_top_hole_dist_y / 2.0
-    z_gnss = P.ground_to_axle + P.z_lower_beam_top
-    add_shape(doc, chassis, "gnss_dome", "gnss_antenna_dome", G.gnss_dome(), COLOR["white"], pos=(0.0, y_gnss, z_gnss),
-              smooth=True)
-    add_shape(doc, chassis, "gnss_mount", "gnss_antenna_mount", G.gnss_mount(), COLOR["zinc"], pos=(0.0, y_gnss, z_gnss))
+    build_antennas(doc, chassis)
     return chassis
 
 
@@ -223,6 +245,7 @@ def build_cabinets(doc, parent):
         for key, target in (("body", box_part), ("door", door)):
             for name, (shape, color) in parts[key].items():
                 add_shape(doc, target, "vevor_%s_%s" % (name, tag), "%s_%s" % (name, label), shape, K.COLORS[color])
+        S.add_to_door(doc, door, tag, -K.DEPTH, K.HEIGHT)
 
 
 def set_cabinet_doors(left_deg, right_deg, doc=None):

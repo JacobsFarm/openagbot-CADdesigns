@@ -1,11 +1,12 @@
-// Induction sensor plate SIMPEL (PROTOTYPE, zetbank)
+// Induction sensor plate, definitieve versie: gezet uit staalplaat (PROTOTYPE, zetbank)
+// 3D-printversie met versterking: induction_sensor_plate_print.scad (gebruikt de maten hieronder).
 // Z-beugel uit één brede strook plaatstaal met twee kanten van 90 graden.
 // Over de hele breedte even diep, zonder los uitsteeksel naar de sensor (dat brak af).
 //
 //   - Bovenbeen ligt op de stuurplaat, twee open sleuven schuiven om de twee
 //     M10 draadeinden (100 mm h.o.h.); de bestaande moeren klemmen hem vast.
 //   - Kant 1: 90 graden naar beneden langs de voorkant van plaat + balk.
-//   - Kant 2: 90 graden naar buiten; het 12,5 mm sensorgat zit zo boven de linkerhoek
+//   - Kant 2: 90 graden naar buiten; het 8,5 mm sensorgat (M8) zit zo boven de linkerhoek
 //     van de draaiende plaat (bracket_top_plate) dat de ronde sensorkop bij rechtuit
 //     net helemaal op de punt valt (raakt beide randen van de plaat).
 //
@@ -37,20 +38,14 @@ top_depth   = 40;      // bovenbeen: vanaf de binnenrand tot de plaatrand (buite
 drop        = 80;      // bovenkant stuurplaat -> onderkant onderbeen
 corner_x    = 120;     // stuuras -> hoek draaiende plaat, naar voren
 corner_y    = -114;    // stuuras -> hoek draaiende plaat, links
-sensor_hole = 12.5;    // gat in de plaat
-sensor_d    = 11.5;    // gemeten diameter sensor
+sensor_hole = 8.5;     // gat in de plaat, voor een M8 sensor (LJ8A3-2-Z/AX)
+sensor_d    = 8;       // diameter sensorkop, op de echte sensor nameten
 hole_edge   = 15;      // hoek draaiende plaat -> vrije rand onderbeen (voorkant)
 left_edge   = 15;      // hart sensorgat -> linkerzijkant plaat
 right_edge  = 65;      // hart -> rechterzijkant plaat, 15 mm voorbij het hart van de rechter sleuf
 notch_edge  = 80;      // hart -> begin uitsparing linksboven, 15 mm voorbij het hart van de linker sleuf
 notch_drop  = plate_thick; // uitsparing gelijk met de onderkant van de stuurplaat, balk past erboven
 notch_r     = 5;       // afronding binnenhoek uitsparing, tegen inscheuren
-
-/* [Versteviging onderste hoek, alleen 3D-print] */
-reinforce   = true;    // false = kaal gezet deel; zit nooit in de uitslag
-gusset      = 20;      // schuine vulling in de binnenhoek, hoogte en diepte
-gusset_min  = 0;       // kleine vulling die ook achter de sensor doorloopt
-nut_space_r = 22;      // vrije ruimte rond het sensorgat voor moer en sleutel
 
 rot_plate_drop = 95;   // alleen voor de spookweergave (schatting)
 
@@ -77,7 +72,7 @@ echo(str("Buitenmaten na zetten: boven ", len_top, ", staand ", len_vert, ", ond
 
 if (mode == "flat") {
     induction_sensor_plate_simpel_flat();
-} else {
+} else if (mode == "3d") {
     induction_sensor_plate_simpel();
     if (show_context) context();
 }
@@ -92,7 +87,6 @@ module induction_sensor_plate_simpel() {
             translate([plate_edge_x, y_left, -drop])   cube([t, width, len_vert]);
             // onderbeen
             translate([plate_edge_x, y_left, -drop])   cube([len_low, width, t]);
-            if (reinforce) corner_gusset();
         }
         // open sleuven om de draadeinden
         for (s = [-1, 1])
@@ -107,20 +101,6 @@ module induction_sensor_plate_simpel() {
         // sensorgat
         translate([hole_x, hole_y, -drop - 1]) cylinder(d = sensor_hole, h = t + 2, $fn = 48);
     }
-}
-
-// Schuine vulling tussen staand been en onderbeen, over de hele breedte
-module corner_gusset() {
-    difference() {
-        gusset_bar(gusset);
-        translate([hole_x, hole_y, -drop]) cylinder(r = nut_space_r, h = drop, $fn = 96);
-    }
-    gusset_bar(gusset_min);
-}
-
-module gusset_bar(g) {
-    translate([plate_edge_x + t - 0.01, y_left + width, -drop + t - 0.01])
-        rotate([90, 0, 0]) linear_extrude(width) polygon([[0, 0], [g, 0], [0, g]]);
 }
 
 // Uitsparing met de afgeronde binnenhoek op de oorsprong, loopt naar -X en +Y

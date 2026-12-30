@@ -40,6 +40,8 @@ the main assemblies, which are the root entry points.
 | `parts/stepper_motor_axle.scad` | Kingpin: 35 mm steering shaft in the UCFL207 bearings, with weld spigot and 20 mm stub with 5 mm keyway (turned). |
 | `parts/plate_feet_stepper_motor.scad` | Foot of the kingpin, bolts on the 4 centre holes of the bracket top plate (laser-cut). |
 | `parts/cabinet_leg.scad` | Leg of the electronics cabinet: one laser-cut strip with 4 bends on the two upper beams, all M10 slots. `export_als_dxf = true` gives the flat pattern, the bend lines are in the console. 4 per robot. |
+| `parts/induction_sensor_plate.scad` | Z-bracket for the M8 induction sensor above a steered front wheel, final version: bent from 5 mm steel. `mode="flat"` gives the flat pattern, the bend lines are in the console. 2 per robot. |
+| `parts/induction_sensor_plate_print.scad` | The same bracket for 3D printing (test fit): extra gusset, 0.2 mm clearance in the sensor hole, oriented on its side. |
 | `assemblies/wheel_unit_asm.scad` | Hub motor with the top and side plates of the mounting bracket. |
 | `assemblies/chassis_frame_asm.scad` | Beams, base plate and covers as the main structural frame. |
 | `assemblies/chassis_beam_construct_asm.scad` | Chassis beams with the bracket top plates. |

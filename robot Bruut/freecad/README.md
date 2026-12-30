@@ -14,6 +14,7 @@ en de maten van de gekochte onderdelen (links in `openscad/imports/README.md`).
 | `Bruut_OpenAgbot.FCStd` | het model (openen in FreeCAD) |
 | `agbot_params.py` | alle maten, zelfde namen en waarden als `config/parameters.scad`, plus de nieuwe stuurparameters |
 | `agbot_parts.py` | een functie per fysiek onderdeel (zoals `parts/*.scad`) |
+| `agbot_stickers.py` | ontwerp van de stickers (tekst, kleur, maat, plek), aan/uit |
 | `build_agbot.py` | zet de onderdelen in de boomstructuur, kleurt ze en slaat op |
 | `run_in_freecad.py` | start-macro: open in FreeCAD en voer uit (F6), dan wordt het model opnieuw gegenereerd |
 | `animate_agbot.py` | animatie rijden en draaien: kinematica, live afspelen in FreeCAD, frames renderen |
@@ -32,7 +33,7 @@ In FreeCAD's "Front"-weergave kijk je dus naar de achterkant van de robot; "Rear
 
 ```
 Bruut_OpenAgbot_robot
-  chassis_frame                  4 onderste balken (chassis_beam_1), 4 bovenste balken (chassis_beam_2), GNSS-antenne
+  chassis_frame                  4 onderste balken (chassis_beam_1), 4 bovenste balken (chassis_beam_2), 2 GNSS-antennes
   wheel_unit_rear_left / right   hubmotorwiel, wielbeugel, houten blok, boutwerk
   wheel_unit_front_left / right  stuurkop: 3 platen, 2 flenslagers, planeetkast, stappenmotor, draadstangen
     steered_part_front_*         alles dat meedraait met het stuur: wiel, beugel, voetplaat, kingpin, koppeling
@@ -68,6 +69,53 @@ robot, 100 mm boven de bovenste balken zodat de kabels er van onderen in kunnen.
 - Het pootje steekt 47,5 mm buiten de kast uit, daar zit de tweede balkbout.
 
 Deuren openen: `build_agbot.set_cabinet_doors(100, 100)`.
+
+## Stickers
+
+![stickers](previews/11_stickers.png)
+
+Op beide kastdeuren staat bovenin "OpenAgbot Bruut" in Bebas Kai: OpenAgbot zwart, Bruut emerald green (`#50C878`),
+440 mm breed. Het ontwerp staat alleen in `agbot_stickers.py`; na een wijziging `run_in_freecad.py` draaien, dan
+worden het model en het snijbestand op ware grootte (`stickers/openagbot_bruut.svg`) bijgewerkt.
+
+- Alle stickers weg: `SHOW = False`. Een enkele: `"on": False`. Daarna opnieuw bouwen.
+- Even verbergen zonder te bouwen: `import agbot_stickers; agbot_stickers.set_visible(False)`.
+- Extra sticker: een blok toevoegen aan `STICKERS`.
+
+Het lettertype `BebasKai.ttf` moet in Windows geinstalleerd zijn, anders wordt het model zonder stickers gebouwd.
+
+## GNSS-antennes
+
+Twee ArduSimple Budget Survey Tripleband antennes (AS-ANT3B-BUDSUR) op de linker uiteinden van de voorste en de
+achterste dwarsbalk (x = -725, y = -575 en +575), 1150 mm hart op hart, in de rijrichting. Achter is master (GPS1),
+voor is slave (GPS2). De TNC-connector wijst langs de robot naar het midden. Het STEP-model staat niet in git,
+download: zie `../openscad/imports/README.md`.
+
+Van boven naar beneden:
+
+| Onderdeel | Maat |
+| --- | --- |
+| Draad in de antenne | 5/8"-11 TPI (UNC): 15,875 mm, spoed 2,309 mm, lengte in het model 16 mm |
+| Kop 5/8 bout | sleutelwijdte 15/16" (23,8 mm), hoogte 9,9 mm |
+| Las | kop op kop |
+| M10 bout, op zijn kop | M10 x 100 (spoed 1,5 mm), kop SW17, hoogte 6,4 mm |
+| Afstandsstuk | stukje koker 40 x 40 x 2, 40 mm lang, anders raakt de antenne de bovenbalk |
+| Onder de dwarsbalk | sluitring 20 x 2 en moer M10 |
+
+De draad is in het model een gladde cilinder.
+
+Voor de software (`data/config.json`, blok `gnss`), berekend uit het model en op de robot na te meten:
+`heading_offset_deg` 0, `antenna_offset_forward_m` 0.075, `antenna_offset_right_m` 0.725 (midden achteras gezien
+vanaf de master-antenne).
+
+## Inductiesensoren
+
+Op beide voorwielen een LJ8A3-2-Z/AX (M8, NPN NC, 2 mm) op de Z-beugel uit `induction_sensor_plate.scad`. Het
+bovenbeen ligt op de bovenste lagerplaat onder de moeren van de twee voorste draadeinden M10. Bij rechtuit zit de
+sensor boven de linker voorhoek van de top plate, 2 mm erboven; bij sturen draait de plaat eronder weg.
+
+Het sensorgat is 8,5 mm, gelijk aan de `.scad` (stalen versie; `induction_sensor_plate_print.scad` is de
+3D-printversie). De sensor is een eenvoudig model (M8 x 45, moeren SW13), niet nagemeten.
 
 ## Sturen
 
@@ -125,7 +173,7 @@ getekend) en klauwkoppeling D45 L66 (16 x 20 mm, spiebanen 5 mm; de binnenmaten 
   lager blijft daarmee maar 0,6 mm boven de voetplaat;
 - `motor_len` = 172 mm (van een 34HS59), top van de motor op 1061 mm;
 - lengte van de draadstangen;
-- positie van de GNSS-antenne: midden, op de voorste dwarsbalk.
+- hoogte van de 5/8 en M10 boutkoppen volgens de norm, niet nagemeten.
 
 **Vervangers** (de STL's `hubmotor_quinder*.stl` en `tire_4.8_4.00-8.stl` staan niet in de repo): band 430 x 100 met
 tractorprofiel, velg 8", motorhuis O160 x 140. Alle vier de wielen zijn gelijk, ook de voorste (op de foto's zitten

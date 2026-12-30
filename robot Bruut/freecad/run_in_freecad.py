@@ -14,9 +14,10 @@ if FOLDER not in sys.path:
 
 import agbot_params
 import agbot_parts
+import agbot_stickers
 import build_agbot
 
-for module in (agbot_params, agbot_parts, build_agbot):
+for module in (agbot_params, agbot_parts, agbot_stickers, build_agbot):
     importlib.reload(module)
 
 doc = build_agbot.build()

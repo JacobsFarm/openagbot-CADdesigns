@@ -1,4 +1,5 @@
 import math
+import os
 
 import FreeCAD as App
 import Part
@@ -159,7 +160,7 @@ def tire():
     for side in (-1, 1):
         for i in range(P.tire_lug_count):
             theta = 360.0 * i / P.tire_lug_count + (180.0 / P.tire_lug_count if side < 0 else 0.0)
-            s = rotated(lug, side * P.tire_lug_angle, Z)
+            s = rotated(lug, -side * P.tire_lug_angle, Z)   # V-punt wijst bovenop de band naar voren (+y)
             s.translate(V(side * P.tire_lug_center, 0, z_mid))
             s.rotate(V(0, 0, 0), X, theta)
             lugs.append(s)
@@ -525,7 +526,9 @@ def steering_hardware():
             x = sx * P.bracket_top_hole_dist_x / 2.0
             y = sy * P.bracket_top_hole_dist_y / 2.0
             items.append(moved(rod, x, y))
-            for z in (P.z_lower_plate_bot - P.m10_nut_m, P.z_upper_plate_top, P.z_stepper_plate_bot - P.m10_nut_m,
+            # op de voorste twee draadeinden ligt de sensorbeugel onder de moer
+            z_clamp = P.z_upper_plate_top + (P.induction_plate_thick if sy > 0 else 0)
+            for z in (P.z_lower_plate_bot - P.m10_nut_m, z_clamp, P.z_stepper_plate_bot - P.m10_nut_m,
                       P.z_stepper_plate_top):
                 items.append(moved(nut10, x, y, z))
             items.append(moved(bolt6, sx * hole, sy * hole, P.z_stepper_plate_top + f6))
@@ -543,6 +546,62 @@ def steering_hardware():
         items.append(moved(rotated(bolt14, 180.0, X), x, y, P.z_lower_plate_bot - f))
         items.append(moved(nut14, x, y, P.z_lower_plate_top))
     return items
+
+
+# ---------------------------------------------------------------------
+# Inductiesensor op een Z-beugel (oorsprong = as van de wielunit, z als de stuurkop)
+# ---------------------------------------------------------------------
+def induction_sensor_plate():
+    """Zoals parts/induction_sensor_plate.scad (stalen versie)."""
+    t = P.induction_plate_thick
+    z0 = P.z_upper_plate_top
+    y_edge = P.induction_plate_edge
+    y_in = y_edge - P.induction_top_depth
+    y_out = P.induction_hole_y + P.induction_d / 2 + P.induction_hole_edge
+    x_left = P.induction_hole_x - P.induction_left_edge
+    width = P.induction_right_edge - x_left
+    drop = P.induction_drop
+
+    def block(x, y, z, dx, dy, dz):
+        return Part.makeBox(dx, dy, dz, V(x, y, z0 + z))
+
+    plate = fuse_all([
+        block(x_left, y_in, 0, width, y_edge + t - y_in, t),
+        block(x_left, y_edge, -drop, width, t, drop + t),
+        block(x_left, y_edge, -drop, width, y_out - y_edge, t),
+    ])
+    rod_y = P.bracket_top_hole_dist_y / 2.0
+    w = P.induction_slot_w
+    tools = []
+    for sx in (-1, 1):
+        x = sx * P.bracket_top_hole_dist_x / 2.0
+        tools.append(_slot(w, rod_y - (y_in - w), t + 2, "y", x, (rod_y + y_in - w) / 2.0, z0 + t / 2.0))
+    # uitsparing linksboven, met afgeronde binnenhoek
+    r = P.induction_notch_r
+    xn = -P.induction_notch_edge
+    y0, ly = y_in - 1, y_edge + t - y_in + 2
+    tools += [block(xn - 200, y0, -t + r, 200, ly, 200), block(xn - 200, y0, -t, 200 - r, ly, 200),
+              Part.makeCylinder(r, ly, V(xn - r, y0, z0 - t + r), Y)]
+    tools.append(cyl(P.induction_hole_dia, t + 2, "z", P.induction_hole_x, P.induction_hole_y, z0 - drop + t / 2.0))
+    return plate.cut(tools)
+
+
+def induction_sensor():
+    """Geeft (huls, kop, moeren, kabel). Draad als gladde cilinder."""
+    d = P.induction_d
+    z_face = P.z_top_plate_top + P.induction_gap
+    z_leg = P.z_upper_plate_top - P.induction_drop
+    at = V(P.induction_hole_x, P.induction_hole_y, 0)
+
+    def pipe(dia, z, h):
+        return Part.makeCylinder(dia / 2.0, h, at + V(0, 0, z))
+
+    head = pipe(d - 1.5, z_face, 2.0)
+    body = pipe(d, z_face + 2.0, P.induction_len - 2.0)
+    n = nut(P.induction_nut_af, P.induction_nut_m, d)
+    nuts = [moved(n, at.x, at.y, z_leg - P.induction_nut_m), moved(n, at.x, at.y, z_leg + P.induction_plate_thick)]
+    cable = pipe(4.0, z_face + P.induction_len, 20.0)
+    return body, head, nuts, cable
 
 
 # ---------------------------------------------------------------------
@@ -621,29 +680,47 @@ def cabinet_leg_hardware(side_y, floor_thick):
 
 
 # ---------------------------------------------------------------------
-# GNSS antenne (oorsprong = bovenkant van de balk waarop hij staat)
+# GNSS antenne (oorsprong = bovenkant van de balk waarop hij staat, z = omhoog)
 # ---------------------------------------------------------------------
-def gnss_dome():
-    r = P.gnss_dome_dia / 2.0
-    z0 = P.gnss_stem_height
-    h = P.gnss_dome_height
-    base = 10.0
-    c = math.cos(math.radians(45.0))
-    seg = [
-        ("L", (r, z0)),
-        ("L", (r, z0 + base)),
-        ("A", (r * c, z0 + base + (h - base) * c), (0, z0 + h)),
-        ("L", (0, z0)),
-    ]
-    return revolve_z(profile_face((0, z0), seg, plane="xz"))
+def gnss_antenna():
+    """Fabrikantmodel, gedraaid naar z omhoog, onderkant op de kop van de 5/8 bout. Geeft (kap, voet, rest)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "openscad", "imports", P.gnss_antenna_step)
+    if not os.path.isfile(path):
+        raise IOError("Antennemodel ontbreekt: %s\nDownload: %s" % (os.path.normpath(path), P.gnss_antenna_url))
+    z = P.m10_head_k + P.unc58_head_k - P.gnss_antenna_bottom
+    solids = [moved(rotated(s, 90.0, X), z=z) for s in Part.read(path).Solids]
+    by_volume = sorted(solids, key=lambda s: -s.Volume)
+    dome = max(by_volume[:2], key=lambda s: s.BoundBox.ZMax)
+    base = [s for s in by_volume[:2] if not s.isSame(dome)]
+    return dome, base[0], by_volume[2:]
 
 
-def gnss_mount():
-    stem = Part.makeCylinder(P.gnss_stem_dia / 2.0, P.gnss_stem_height)
-    z_bot = P.gnss_stem_height - P.gnss_stud_length
-    stud = Part.makeCylinder(P.gnss_stud_dia / 2.0, P.gnss_stud_length, V(0, 0, z_bot))
-    n = nut(P.m8_head_af, P.m8_nut_m, P.gnss_stud_dia)
-    return [stem, stud, moved(n, 0, 0, -P.beam_profile - P.m8_nut_m)]
+def gnss_adapter():
+    """5/8"-11 bout en M10 x 100 bout kop op kop gelast. Draad als gladde cilinder."""
+    k10, k58 = P.m10_head_k, P.unc58_head_k
+    m10 = hex_prism(P.m10_head_af, k10).fuse(Part.makeCylinder(P.rod_dia / 2.0, P.gnss_bolt_length,
+                                                               V(0, 0, -P.gnss_bolt_length)))
+    unc = hex_prism(P.unc58_head_af, k58, z0=k10).fuse(
+        Part.makeCylinder(P.unc58_dia / 2.0, P.unc58_length, V(0, 0, k10 + k58)))
+    r = P.m10_head_af / 2.0
+    weld = revolve_z(profile_face((r - 0.5, k10), [("L", (r + 2.5, k10)), ("L", (r - 0.5, k10 - 3.0)),
+                                                   ("L", (r - 0.5, k10))], plane="xz"))
+    return fuse_all([m10, unc, weld])
+
+
+def gnss_spacer():
+    """Stukje koker 40x40x2 tussen de dwarsbalk en de adapter."""
+    h, w, t = P.gnss_spacer, P.beam_profile, P.beam_thickness
+    tube = box(w, w, h, 0, 0, -h / 2.0).cut(box(w - 2 * t, w + 1, h - 2 * t, 0, 0, -h / 2.0))
+    return tube.cut(cyl(P.bracket_bolt_diameter, h + 2, "z", cz=-h / 2.0))
+
+
+def gnss_hardware():
+    """Sluitring en moer M10 onder de dwarsbalk (oorsprong = bovenkant afstandskoker)."""
+    z = -P.gnss_spacer - P.beam_profile - P.gnss_washer_thick
+    ring = washer(P.gnss_washer_dia, P.gnss_washer_thick, P.rod_dia)
+    n = nut(P.m10_head_af, P.m10_nut_m, P.rod_dia)
+    return [moved(ring, z=z), moved(n, z=z - P.m10_nut_m)]
 
 
 # ---------------------------------------------------------------------

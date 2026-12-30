@@ -8,7 +8,7 @@ FreeCAD model.
 | Robot | Description | Status |
 | --- | --- | --- |
 | [robot Bruut](robot%20Bruut) | The small standard robot: 750 x 1000 mm, 8" 48 V hub motors, 2WD or 4WD. Almost all designs live here. | Active |
-| [robot Ekko](robot%20Ekko) | The larger variant (Agbot XL on the website): 16" 60 V hub motors, 1200 x 1400 mm, 60 mm box beams. | Folders prepared, designs follow |
+| [robot Ekko](robot%20Ekko) | The larger variant (Agbot XL on the website): 16" 60 V hub motors, 1200 x 1400 mm, 60 mm box beams. | FreeCAD model; OpenSCAD follows |
 
 | | Bruut 2WD | Bruut 4WD | Ekko 2WD | Ekko 4WD |
 | --- | --- | --- | --- | --- |
@@ -111,9 +111,9 @@ Details, assumptions and what is estimated from photos: [robot Bruut/freecad/REA
 <img src="docs/images/ekko_freecad_rear_right.webp" alt="FreeCAD model of the larger Ekko" width="60%">
 
 Ekko is the larger variant of Bruut: the same frame concept and software with 16" hub motors (200/70R16 tyres),
-60 mm box beams, a 1200 mm track and a 1400 mm wheelbase. The turning radius is about 40% larger than Bruut's. Its
-`openscad/` and `freecad/` folders are empty for now. Start from a copy of the Bruut files and change the dimensions
-in Ekko's own `parameters.scad` and `agbot_params.py`.
+60 mm box beams, the same 1050 mm track as Bruut and a 1400 mm wheelbase. The FreeCAD model is in
+[robot Ekko/freecad](robot%20Ekko/freecad/README.md) (in Dutch), with a list of the parts that differ from Bruut. The
+hub motor dimensions are estimates from photos. The `openscad/` folder is still empty.
 
 ## Working in this repo
 

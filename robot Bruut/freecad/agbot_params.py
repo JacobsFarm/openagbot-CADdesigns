@@ -236,13 +236,44 @@ cabinet_leg_top_travel = 85   # twee bouten per sleuf, ergens in deze lengte
 cabinet_leg_top_bolts = (40, 5)   # kastbouten, van hart pootje naar het midden: 247,5 en 282,5
 cabinet_leg_pos_y = chassis_length_min / 2 - bracket_top_hole_dist_y / 2 + grid_step / 4   # 287,5, bouten in balkgat 275 en 325
 
-# GNSS antenne
-gnss_dome_dia = 150
-gnss_dome_height = 55
-gnss_stem_dia = 30
-gnss_stem_height = 25
-gnss_stud_dia = 8
-gnss_stud_length = 90
+# GNSS antennes: ArduSimple Budget Survey Tripleband (AS-ANT3B-BUDSUR), 390 g, schroefdraad 5/8"-11 TPI
+gnss_antenna_step = "AS-ANT3B-BUDSUR-L1L2L5-25SMA-00-R00.step"   # in openscad/imports, niet in git
+gnss_antenna_url = "https://www.ardusimple.nl/wp-content/uploads/2024/08/" + gnss_antenna_step
+gnss_antenna_bottom = -36.4   # onderkant in het STEP-model (as van de antenne = y)
+# lasadapter: 5/8"-11 UNC bout (draad omhoog, in de antenne) kop op kop gelast op een M10 bout (draad omlaag)
+unc58_dia = 15.875   # 5/8 inch
+unc58_pitch = 25.4 / 11   # 11 gangen per inch = 2,309 mm
+unc58_head_af = 23.81   # sleutelwijdte 15/16 inch
+unc58_head_k = 9.92
+unc58_length = 16   # draad in de antenne
+gnss_bolt_length = 100   # M10 x 100 (onder de kop)
+gnss_washer_dia = 20
+gnss_washer_thick = 2
+gnss_spacer = 40   # stukje koker 40x40x2 onder de adapter, anders raakt de antenne de bovenbalk en de boutkop
+# linker uiteinden van de buitenste dwarsbalken; master (GPS1) achter, slave (GPS2) voor
+gnss_x = -(chassis_width_max / 2 + upper_beam_offset_x + grid_step)   # -725, buitenste gat van de dwarsbalk
+gnss_y = chassis_length / 2 + bracket_top_hole_dist_y / 2   # 575, voorste en achterste dwarsbalk
+
+# inductiesensor per voorwiel: LJ8A3-2-Z/AX (M8x1, NPN NC, 2 mm, 6-36 V), maten niet nagemeten
+induction_d = 8.0
+induction_len = 45
+induction_nut_af = 13
+induction_nut_m = 4
+induction_gap = 2   # sensorvlak boven de top plate
+# Z-beugel, zelfde maten als parts/induction_sensor_plate.scad (buitenmaten)
+induction_plate_thick = 5
+induction_plate_edge = 95   # stuuras -> voorrand lagerplaat
+induction_top_depth = 40
+induction_drop = 80   # bovenkant lagerplaat -> onderkant onderbeen
+induction_hole_x = -114 + induction_d / 2   # hart sensorgat vanaf de stuuras, x (- = links)
+induction_hole_y = 120 - induction_d / 2   # hart sensorgat, naar voren
+induction_hole_dia = 8.5   # M8 sensor
+induction_hole_edge = 15   # hoek top plate -> vrije rand onderbeen
+induction_left_edge = 15
+induction_right_edge = 65
+induction_notch_edge = 80
+induction_notch_r = 5
+induction_slot_w = 11
 
 
 # =====================================================================

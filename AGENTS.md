@@ -9,7 +9,7 @@ CAD designs for the open-source OpenAgbot robots. All dimensions are in millimet
 | Robot | Description | Status |
 | --- | --- | --- |
 | `robot Bruut` | The small standard robot. Almost all files belong here. | Active |
-| `robot Ekko` | Larger variant with bigger hub motors. | Folders prepared, no designs yet |
+| `robot Ekko` | Larger variant with bigger hub motors. | FreeCAD model, no OpenSCAD yet |
 
 Related repos: [Bruut_OpenAgbot](https://github.com/JacobsFarm/Bruut_OpenAgbot) (software) and
 [Bruut_OpenAgbot_Implements](https://github.com/JacobsFarm/Bruut_OpenAgbot_Implements) (implements).
